@@ -10,7 +10,12 @@ export interface PagerModel {
   previous: PagerLink | undefined;
   next: PagerLink | undefined;
   count: string;
+  keyHint: string;
 }
+
+const HUB_HINT = '↑↓ choisir · ↵ ouvrir · 1-9 accès direct · ←→ changer de page';
+const BRANCH_HINT = '← retour à la liste · → sous-page suivante';
+const PAGE_HINT = '← page précédente · → page suivante';
 
 function formatCount(position: number, total: number): string {
   return `${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
@@ -29,9 +34,10 @@ function buildBranchPager(route: Route, branchSlugs: string[], branchIndex: numb
     ? { href: branchHash(target, nextSlug), label: 'Suivant', hint: 'Sous-page suivante' }
     : undefined;
   return {
-    previous: { href: `#${target}`, label, hint: `Retour à la page : ${label}` },
+    previous: { href: `#${target}`, label: `Retour · ${label}`, hint: `Retour à la page : ${label}` },
     next,
     count: formatCount(branchIndex + 1, branchSlugs.length),
+    keyHint: BRANCH_HINT,
   };
 }
 
@@ -42,5 +48,6 @@ export function buildPager(route: Route, branchSlugs: string[]): PagerModel {
     previous: pageLink(route.pageIndex - 1, 'Page précédente'),
     next: pageLink(route.pageIndex + 1, 'Page suivante'),
     count: formatCount(route.pageIndex + 1, navigationEntries.length),
+    keyHint: branchSlugs.length > 0 ? HUB_HINT : PAGE_HINT,
   };
 }

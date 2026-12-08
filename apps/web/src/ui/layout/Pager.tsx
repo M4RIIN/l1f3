@@ -1,6 +1,6 @@
 import { PagerModel } from '../pagerModel';
 
-export function Pager({ previous, next, count }: PagerModel) {
+export function Pager({ previous, next, count }: Omit<PagerModel, 'keyHint'>) {
   return (
     <nav className="wrap pager" aria-label="Pages">
       {previous ? (

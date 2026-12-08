@@ -1,9 +1,10 @@
 import { SkillGroup } from '../../domain/portfolio';
-import { BranchList } from '../shared/BranchList';
-import { DetailSheet } from '../shared/DetailSheet';
+import { BranchHub } from '../shared/BranchHub';
+import { Dossier } from '../shared/Dossier';
+import { Preview } from '../shared/Preview';
 import { Section } from '../shared/Section';
-import { SkillMeter } from '../shared/SkillMeter';
-import { WireStack } from '../shared/WireStack';
+import { Siblings } from '../shared/Siblings';
+import { SkillRows } from '../shared/SkillRows';
 import { branchNumber, findBranchIndex } from '../shared/branches';
 
 interface SkillsSectionProps {
@@ -21,32 +22,39 @@ export function SkillsSection({ skillGroups, subSlug }: SkillsSectionProps) {
       slug,
       meta: `${skills.length} compétences`,
       label,
+      preview: (
+        <Preview title={label}>
+          <SkillRows skills={skills} />
+        </Preview>
+      ),
     }));
     return (
-      <Section id="competences" number={SECTION_NUMBER} title="Compétences">
-        <div className="skills">
-          <div className="skills__plate">
-            <WireStack />
-          </div>
-          <BranchList target="competences" label="Familles de compétences" items={items} />
-        </div>
+      <Section id="competences" number={SECTION_NUMBER} title="Compétences" path={['competences']} command="ls familles/">
+        <BranchHub target="competences" label="Familles de compétences" items={items} />
       </Section>
     );
   }
 
-  const { label, skills } = skillGroups[index];
+  const { slug, label, skills } = skillGroups[index];
   return (
-    <Section id="competences" number={branchNumber(SECTION_NUMBER, index)} title="Compétences">
-      <DetailSheet leftStrip={label} rightStrip={`${skills.length} compétences`} title={label}>
-        <ul className="skill-rows">
-          {skills.map(({ name, level }) => (
-            <li key={name}>
-              <span>{name}</span>
-              <SkillMeter level={level} />
-            </li>
-          ))}
-        </ul>
-      </DetailSheet>
+    <Section
+      id="competences"
+      number={branchNumber(SECTION_NUMBER, index)}
+      title="Compétences"
+      path={['competences', slug]}
+      command={`cat ${slug}.txt`}
+    >
+      <Dossier leftStrip="Famille" rightStrip={`${skills.length} compétences`} title={label}>
+        <SkillRows skills={skills} withNotes />
+      </Dossier>
+      <Siblings
+        target="competences"
+        items={skillGroups.map(({ slug: groupSlug, skills: groupSkills }) => ({
+          slug: groupSlug,
+          meta: `${groupSkills.length} compétences`,
+        }))}
+        currentSlug={slug}
+      />
     </Section>
   );
 }

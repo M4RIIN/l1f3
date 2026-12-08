@@ -4,6 +4,7 @@ export interface Identity {
   role: string;
   tagline: string;
   introduction: string;
+  biography: string[];
   facts: Fact[];
 }
 
@@ -12,20 +13,18 @@ export interface Fact {
   label: string;
 }
 
+export interface Insight {
+  heading: string;
+  text: string;
+}
+
 export interface Experience {
   slug: string;
   period: string;
   organisation: string;
   title: string;
   summary: string;
-}
-
-export interface Project {
-  slug: string;
-  code: string;
-  year: string;
-  title: string;
-  summary: string;
+  insights: Insight[];
   stack: string[];
 }
 
@@ -35,7 +34,19 @@ export interface BlogPost {
   topic: string;
   title: string;
   summary: string;
+  insights: Insight[];
+  tags: string[];
   readingMinutes: number;
+}
+
+export interface Project {
+  slug: string;
+  code: string;
+  year: string;
+  title: string;
+  summary: string;
+  insights: Insight[];
+  stack: string[];
 }
 
 export const MAX_SKILL_LEVEL = 5;
@@ -43,6 +54,7 @@ export const MAX_SKILL_LEVEL = 5;
 export interface Skill {
   name: string;
   level: number;
+  note: string;
 }
 
 export interface SkillGroup {
@@ -54,6 +66,9 @@ export interface SkillGroup {
 export interface ContactDetails {
   email: string;
   availability: string;
+  responseTime: string;
+  location: string;
+  topics: string[];
 }
 
 export interface Portfolio {

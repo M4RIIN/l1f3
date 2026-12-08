@@ -4,27 +4,28 @@ interface SectionProps {
   id: string;
   number: string;
   title: string;
+  path: string[];
+  command: string;
   children: ReactNode;
 }
 
-export function Section({ id, number, title, children }: SectionProps) {
+export function Section({ id, number, title, path, command, children }: SectionProps) {
   const headingId = `${id}-titre`;
 
   return (
     <section id={id} className="section" aria-labelledby={headingId}>
-      <div className="wrap">
-        <header className="section__head">
-          <span className="section__numeral" aria-hidden="true">
-            {number}
-          </span>
-          <div className="section__title">
-            <p className="meta meta--signal">Fiche n° {number} / Dossier 001</p>
-            <h2 id={headingId}>{title}</h2>
-          </div>
-          <span className="section__hatch" aria-hidden="true" />
-        </header>
-        <div className="section__body">{children}</div>
-      </div>
+      <p className="section__prompt" aria-hidden="true">
+        <span className="section__user">l1f3@archive</span>:<span className="section__path">~/{path.join('/')}</span>${' '}
+        {command}
+        <span className="caret" />
+      </p>
+      <header className="section__head">
+        <span className="section__numeral" aria-hidden="true">
+          {number}
+        </span>
+        <h2 id={headingId}>{title}</h2>
+      </header>
+      <div className="section__body">{children}</div>
     </section>
   );
 }

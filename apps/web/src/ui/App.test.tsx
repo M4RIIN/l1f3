@@ -47,18 +47,28 @@ describe('App', () => {
     expect(container.querySelector('.page-static')).toBeInTheDocument();
   });
 
-  it('lists the articles as branches then opens one', () => {
+  it('opens the first entry of a page and lists all the others as buttons', () => {
     render(<App portfolio={portfolio} />);
 
     showHash('blog');
-    expect(screen.getAllByRole('link', { name: /Des tests qui font peur/ })).toHaveLength(1);
-    expect(screen.queryByText(/Ma méthode pour écrire/)).not.toBeInTheDocument();
 
-    showHash('blog/tests-qui-font-peur');
-    expect(screen.getByText(/Ma méthode pour écrire/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /Pourquoi je dessine/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Des tests qui font peur/ })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: /Pourquoi je dessine/ })).toHaveAttribute('aria-current', 'true');
   });
 
-  it('shows the skills of one family on its branch', () => {
+  it('switches entry inside a page without a static burst', () => {
+    const { container } = render(<App portfolio={portfolio} />);
+    showHash('blog');
+    const burstsBefore = container.querySelectorAll('.page-static').length;
+
+    showHash('blog/tests-qui-font-peur');
+
+    expect(screen.getByRole('heading', { level: 3, name: /Des tests qui font peur/ })).toBeInTheDocument();
+    expect(container.querySelectorAll('.page-static')).toHaveLength(burstsBefore);
+  });
+
+  it('shows the skills of one family on its entry', () => {
     render(<App portfolio={portfolio} />);
 
     showHash('competences/pratiques');
@@ -67,12 +77,15 @@ describe('App', () => {
     expect(screen.queryByText('NestJS')).not.toBeInTheDocument();
   });
 
-  it('steps through the pages with the arrow keys', () => {
+  it('changes page with the horizontal arrows and entry with the vertical ones', () => {
     render(<App portfolio={portfolio} />);
 
     fireEvent.keyDown(document, { key: 'ArrowRight' });
-
     expect(window.location.hash).toBe('#a-propos');
+
+    showHash('blog');
+    fireEvent.keyDown(document, { key: 'ArrowDown' });
+    expect(window.location.hash).toBe('#blog/tests-qui-font-peur');
   });
 
   it('ignores unknown hashes such as the skip link target', () => {

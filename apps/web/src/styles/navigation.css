@@ -5,22 +5,6 @@
   overflow: hidden;
 }
 
-.stage {
-  display: flex;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.page {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding-block: clamp(var(--space-2), 1.6vh, var(--space-6));
-  animation: page-power-on 420ms steps(6, end) both;
-}
-
 .pager {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -153,22 +137,11 @@
 
 @media (max-width: 599px) {
   .pager__label {
-        display: none;
-      }
+          display: none;
+        }
 
   .pager__button {
-        min-width: 56px;
-      }
-
-}
-
-@media (max-height: 700px) {
-  .sheet__cell--main {
-        padding-block: var(--space-2);
-      }
-
-  .hero__text {
-        gap: var(--space-2);
-      }
+          min-width: 56px;
+        }
 
 }

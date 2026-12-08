@@ -16,16 +16,21 @@ function prefersReducedMotion(): boolean {
 export function usePageRoute() {
   const [route, setRoute] = useState<Route>(() => parseRoute(currentHash()) ?? FIRST_PAGE);
   const [staticBurst, setStaticBurst] = useState(0);
+  const shownPageIndex = useRef(route.pageIndex);
   const swapTimer = useRef<number>(undefined);
 
   const showRoute = useCallback((next: Route) => {
     window.clearTimeout(swapTimer.current);
-    if (prefersReducedMotion()) {
+    const commit = () => {
+      shownPageIndex.current = next.pageIndex;
       setRoute(next);
+    };
+    if (prefersReducedMotion() || next.pageIndex === shownPageIndex.current) {
+      commit();
       return;
     }
     setStaticBurst((burst) => burst + 1);
-    swapTimer.current = window.setTimeout(() => setRoute(next), STATIC_SWAP_DELAY_MS);
+    swapTimer.current = window.setTimeout(commit, STATIC_SWAP_DELAY_MS);
   }, []);
 
   useEffect(() => {

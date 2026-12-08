@@ -5,11 +5,9 @@ import { Pager } from './layout/Pager';
 import { SiteFooter } from './layout/SiteFooter';
 import { SiteHeader } from './layout/SiteHeader';
 import { StatusBar } from './layout/StatusBar';
-import { TerminalWindow } from './layout/TerminalWindow';
-import { TreeNav } from './layout/TreeNav';
 import { useArrowKeys } from './layout/useArrowKeys';
 import { usePageRoute } from './layout/usePageRoute';
-import { navigationEntries } from './navigation';
+import { navigationEntries, resolveActiveSlug } from './navigation';
 import { buildPager } from './pagerModel';
 import { AboutSection } from './sections/AboutSection';
 import { BlogSection } from './sections/BlogSection';
@@ -21,8 +19,6 @@ import { SkillsSection } from './sections/SkillsSection';
 interface AppProps {
   portfolio: Portfolio;
 }
-
-const COVER_TARGET = 'presentation';
 
 function slugsOf(branches: { slug: string }[]): string[] {
   return branches.map(({ slug }) => slug);
@@ -41,33 +37,24 @@ export function App({ portfolio }: AppProps) {
     contact: [],
   };
   const branchSlugs = branchSlugsByTarget[target];
-  const subSlug = route.subSlug && branchSlugs.includes(route.subSlug) ? route.subSlug : undefined;
+  const activeSlug = resolveActiveSlug(branchSlugs, route.subSlug);
 
   const contents: Record<string, ReactNode> = {
     presentation: <HeroSection identity={portfolio.identity} />,
-    'a-propos': <AboutSection biography={portfolio.identity.biography} experiences={portfolio.experiences} subSlug={subSlug} />,
-    blog: <BlogSection posts={portfolio.posts} subSlug={subSlug} />,
-    projets: <ProjectsSection projects={portfolio.projects} subSlug={subSlug} />,
-    competences: <SkillsSection skillGroups={portfolio.skillGroups} subSlug={subSlug} />,
+    'a-propos': <AboutSection experiences={portfolio.experiences} activeSlug={activeSlug} />,
+    blog: <BlogSection posts={portfolio.posts} activeSlug={activeSlug} />,
+    projets: <ProjectsSection projects={portfolio.projects} activeSlug={activeSlug} />,
+    competences: <SkillsSection skillGroups={portfolio.skillGroups} activeSlug={activeSlug} />,
     contact: <ContactSection contact={portfolio.contact} />,
   };
 
-  const pager = buildPager(route, branchSlugs);
-  useArrowKeys(pager.previous?.href, pager.next?.href);
-
-  const page =
-    target === COVER_TARGET ? (
-      contents[target]
-    ) : (
-      <TerminalWindow
-        title={`archive / ${[target, subSlug].filter(Boolean).join(' / ')}`}
-        indicator={pager.count}
-        hint={pager.keyHint}
-        tree={<TreeNav branchSlugsByTarget={branchSlugsByTarget} currentTarget={target} currentSlug={subSlug} />}
-      >
-        {contents[target]}
-      </TerminalWindow>
-    );
+  const pager = buildPager(route, branchSlugs, activeSlug);
+  useArrowKeys({
+    ArrowLeft: pager.previous?.href,
+    ArrowRight: pager.next?.href,
+    ArrowUp: pager.listPreviousHref,
+    ArrowDown: pager.listNextHref,
+  });
 
   return (
     <div className="app">
@@ -77,8 +64,11 @@ export function App({ portfolio }: AppProps) {
       <StatusBar />
       <SiteHeader handle={portfolio.identity.handle} currentTarget={target} />
       <main id="contenu" className="stage">
-        <div key={`${target}/${subSlug ?? ''}`} className="page">
-          {page}
+        <div key={target} className="page">
+          {contents[target]}
+          <p className="hud__hint" aria-hidden="true">
+            {pager.keyHint}
+          </p>
         </div>
         <p className="visually-hidden" role="status">
           Page {label}

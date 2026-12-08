@@ -27,3 +27,7 @@ export function parseRoute(hash: string): Route | undefined {
 export function branchHash(target: string, subSlug: string): string {
   return `#${target}/${subSlug}`;
 }
+
+export function resolveActiveSlug(branchSlugs: string[], subSlug: string | undefined): string | undefined {
+  return subSlug && branchSlugs.includes(subSlug) ? subSlug : branchSlugs[0];
+}

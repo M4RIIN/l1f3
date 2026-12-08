@@ -1,5 +1,6 @@
 import { Identity } from '../../domain/portfolio';
 import { Portrait } from '../shared/Portrait';
+import { Spark } from '../shared/Spark';
 import { entranceStep } from '../shared/entranceStep';
 
 interface HeroSectionProps {
@@ -13,13 +14,14 @@ export function HeroSection({ identity }: HeroSectionProps) {
     <section id="presentation" className="hero" aria-labelledby="titre-principal">
       <div className="wrap hero__grid">
         <div className="hero__text" data-enter>
-          <p className="meta meta--spaced" style={entranceStep(0)}>
-            Base de connaissances personnelle
+          <p className="hero__eyebrow" style={entranceStep(0)}>
+            <Spark />
+            <span className="meta meta--signal">Base de connaissances personnelle</span>
           </p>
           <h1 id="titre-principal" style={entranceStep(1)}>
             {firstName},
             <br />
-            {role.toLowerCase()}.
+            <em>{role.toLowerCase()}.</em>
           </h1>
           <p className="hero__tagline" style={entranceStep(2)}>
             {tagline}
@@ -32,7 +34,7 @@ export function HeroSection({ identity }: HeroSectionProps) {
               Écrire à {firstName}
             </a>
             <a className="button" href="#realisations">
-              Voir les réalisations
+              Ouvrir le journal
             </a>
           </div>
         </div>

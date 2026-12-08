@@ -5,7 +5,7 @@ export type Theme = 'dark' | 'paper';
 const STORAGE_KEY = 'theme';
 
 function readInitialTheme(): Theme {
-  return document.documentElement.dataset.theme === 'paper' ? 'paper' : 'dark';
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'paper';
 }
 
 function rememberTheme(theme: Theme): void {

@@ -6,12 +6,12 @@ const fictionalPortfolio: Portfolio = {
     handle: 'L1F3',
     firstName: 'Marin',
     role: 'Architecte logiciel',
-    tagline: 'Des systèmes qui durent plus longtemps que leurs auteurs.',
+    tagline: 'Je dessine des logiciels comme on dessinait l’an 2000 en 1965 : en grand, à la règle, avec un optimisme têtu.',
     introduction:
-      "Je conçois des plateformes logicielles lisibles, testables et faciles à faire évoluer. Ces archives rassemblent mon parcours, mes réalisations et les notes que je tiens sur l'architecture, la dette technique et le métier d'ingénieur.",
+      "Quatorze ans à démonter des systèmes qui devaient « tenir cinq ans » et tenaient dix. J'aime les frontières nettes, les tests qui font peur et les noms de variables que l'on comprend à minuit. Ce site range mon parcours, mes chantiers et mes notes.",
     facts: [
-      { value: '14 ans', label: "d'architecture logicielle" },
-      { value: '27', label: 'systèmes mis en production' },
+      { value: '14 ans', label: 'à dessiner des systèmes' },
+      { value: '27', label: 'systèmes livrés en production' },
       { value: '3', label: 'équipes montées de zéro' },
     ],
   },

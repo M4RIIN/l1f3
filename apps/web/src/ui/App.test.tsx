@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GetPortfolio } from '../application/get-portfolio';
 import { StaticPortfolioRepository } from '../infrastructure/static-portfolio-repository';
 import { App } from './App';
-import { STATIC_SWAP_DELAY_MS } from './layout/usePageNavigation';
+import { STATIC_SWAP_DELAY_MS } from './layout/usePageRoute';
 
 const portfolio = new GetPortfolio(new StaticPortfolioRepository()).execute();
 
@@ -47,10 +47,31 @@ describe('App', () => {
     expect(container.querySelector('.page-static')).toBeInTheDocument();
   });
 
+  it('lists the articles as branches then opens one', () => {
+    render(<App portfolio={portfolio} />);
+
+    showHash('blog');
+    expect(screen.getAllByRole('link', { name: /Des tests qui font peur/ })).toHaveLength(1);
+    expect(screen.queryByText(/Ma méthode pour écrire/)).not.toBeInTheDocument();
+
+    showHash('blog/tests-qui-font-peur');
+    expect(screen.getByText(/Ma méthode pour écrire/)).toBeInTheDocument();
+  });
+
+  it('shows the skills of one family on its branch', () => {
+    render(<App portfolio={portfolio} />);
+
+    showHash('competences/pratiques');
+
+    expect(screen.getByText('Mentorat')).toBeInTheDocument();
+    expect(screen.queryByText('NestJS')).not.toBeInTheDocument();
+  });
+
   it('steps through the pages with the arrow keys', () => {
     render(<App portfolio={portfolio} />);
 
     fireEvent.keyDown(document, { key: 'ArrowRight' });
+
     expect(window.location.hash).toBe('#a-propos');
   });
 

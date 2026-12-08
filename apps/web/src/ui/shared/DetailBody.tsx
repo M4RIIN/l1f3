@@ -1,9 +1,8 @@
 import { ReactNode } from 'react';
 import { Insight } from '../../domain/portfolio';
 
-interface DossierProps {
-  leftStrip: string;
-  rightStrip: string;
+interface DetailBodyProps {
+  caption: string;
   title: string;
   lede?: string;
   insights?: Insight[];
@@ -11,17 +10,14 @@ interface DossierProps {
   children?: ReactNode;
 }
 
-export function Dossier({ leftStrip, rightStrip, title, lede, insights = [], tags = [], children }: DossierProps) {
+export function DetailBody({ caption, title, lede, insights = [], tags = [], children }: DetailBodyProps) {
   return (
-    <article className="dossier">
-      <p className="dossier__strip">
-        <span>{leftStrip}</span>
-        <span>{rightStrip}</span>
-      </p>
-      <h3>{title}</h3>
-      {lede && <p className="dossier__lede">{lede}</p>}
+    <>
+      <p className="hud-panel__caption">{caption}</p>
+      <h3 className="detail-title">{title}</h3>
+      {lede && <p className="detail-lede">{lede}</p>}
       {insights.length > 0 && (
-        <div className="dossier__columns">
+        <div className="insights">
           {insights.map(({ heading, text }) => (
             <section key={heading} className="insight">
               <h4>{heading}</h4>
@@ -38,6 +34,6 @@ export function Dossier({ leftStrip, rightStrip, title, lede, insights = [], tag
           ))}
         </ul>
       )}
-    </article>
+    </>
   );
 }

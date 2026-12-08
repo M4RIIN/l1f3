@@ -11,11 +11,12 @@ export interface PagerModel {
   next: PagerLink | undefined;
   count: string;
   keyHint: string;
+  listPreviousHref: string | undefined;
+  listNextHref: string | undefined;
 }
 
-const HUB_HINT = '↑↓ choisir · ↵ ouvrir · 1-9 accès direct · ←→ changer de page';
-const BRANCH_HINT = '← retour à la liste · → sous-page suivante';
-const PAGE_HINT = '← page précédente · → page suivante';
+const LIST_HINT = '▲▼ choisir · ◄► changer de page';
+const PAGE_HINT = '◄► changer de page';
 
 function formatCount(position: number, total: number): string {
   return `${String(position).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
@@ -27,27 +28,19 @@ function pageLink(index: number, hintPrefix: string): PagerLink | undefined {
   return { href: `#${entry.target}`, label: entry.label, hint: `${hintPrefix} : ${entry.label}` };
 }
 
-function buildBranchPager(route: Route, branchSlugs: string[], branchIndex: number): PagerModel {
-  const { target, label } = navigationEntries[route.pageIndex];
-  const nextSlug = branchSlugs[branchIndex + 1];
-  const next = nextSlug
-    ? { href: branchHash(target, nextSlug), label: 'Suivant', hint: 'Sous-page suivante' }
-    : undefined;
-  return {
-    previous: { href: `#${target}`, label: `Retour · ${label}`, hint: `Retour à la page : ${label}` },
-    next,
-    count: formatCount(branchIndex + 1, branchSlugs.length),
-    keyHint: BRANCH_HINT,
-  };
+function listLink(target: string, slug: string | undefined): string | undefined {
+  return slug && branchHash(target, slug);
 }
 
-export function buildPager(route: Route, branchSlugs: string[]): PagerModel {
-  const branchIndex = route.subSlug ? branchSlugs.indexOf(route.subSlug) : -1;
-  if (branchIndex >= 0) return buildBranchPager(route, branchSlugs, branchIndex);
+export function buildPager(route: Route, branchSlugs: string[], activeSlug: string | undefined): PagerModel {
+  const { target } = navigationEntries[route.pageIndex];
+  const activeIndex = activeSlug ? branchSlugs.indexOf(activeSlug) : -1;
   return {
     previous: pageLink(route.pageIndex - 1, 'Page précédente'),
     next: pageLink(route.pageIndex + 1, 'Page suivante'),
     count: formatCount(route.pageIndex + 1, navigationEntries.length),
-    keyHint: branchSlugs.length > 0 ? HUB_HINT : PAGE_HINT,
+    keyHint: branchSlugs.length > 0 ? LIST_HINT : PAGE_HINT,
+    listPreviousHref: activeIndex > 0 ? listLink(target, branchSlugs[activeIndex - 1]) : undefined,
+    listNextHref: activeIndex >= 0 ? listLink(target, branchSlugs[activeIndex + 1]) : undefined,
   };
 }

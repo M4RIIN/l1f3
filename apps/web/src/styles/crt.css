@@ -1,0 +1,70 @@
+:root {
+  --crt-scanline: rgba(0, 0, 0, 0.22);
+  --crt-glow: rgba(217, 142, 74, 0.1);
+  --crt-vignette: rgba(0, 0, 0, 0.55);
+  --crt-text-glow: 0 0 6px rgba(232, 197, 138, 0.35);
+}
+
+[data-theme='paper'] {
+  --crt-scanline: rgba(21, 20, 16, 0.07);
+  --crt-glow: rgba(154, 58, 23, 0.05);
+  --crt-vignette: rgba(21, 20, 16, 0.22);
+  --crt-text-glow: none;
+}
+
+[data-crt='on'] body::before,
+[data-crt='on'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+[data-crt='on'] body::before {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      var(--crt-scanline) 2px,
+      var(--crt-scanline) 3px
+    ),
+    linear-gradient(to bottom, transparent, var(--crt-glow) 50%, transparent) 0 0 / 100% 240px
+      no-repeat;
+  animation: crt-sweep 9s linear infinite;
+}
+
+[data-crt='on'] body::after {
+  background: radial-gradient(ellipse at center, transparent 55%, var(--crt-vignette) 100%);
+  animation: crt-flicker 0.14s steps(2) infinite;
+}
+
+[data-crt='on'] body {
+  text-shadow: var(--crt-text-glow);
+}
+
+@keyframes crt-sweep {
+  from {
+    background-position: 0 0, 0 -240px;
+  }
+  to {
+    background-position: 0 0, 0 100vh;
+  }
+}
+
+@keyframes crt-flicker {
+  from {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-crt='on'] body::before,
+  [data-crt='on'] body::after {
+    animation: none;
+  }
+}

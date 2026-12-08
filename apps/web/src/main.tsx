@@ -12,6 +12,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
+import './styles/crt.css';
 
 const portfolio = new GetPortfolio(new StaticPortfolioRepository()).execute();
 

@@ -8,7 +8,7 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
-    <Section id="realisations" number="03" title="Réalisations">
+    <Section id="projets" number="04" title="Projets">
       <ProjectTerminal projects={projects} />
     </Section>
   );

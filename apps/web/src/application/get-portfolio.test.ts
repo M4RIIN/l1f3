@@ -12,6 +12,7 @@ const somePortfolio: Portfolio = {
     facts: [],
   },
   experiences: [],
+  posts: [],
   projects: [],
   skillGroups: [],
   contact: { email: 'test@questboard.test', availability: 'Disponible' },

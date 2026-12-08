@@ -34,15 +34,15 @@ describe('App', () => {
     render(<App portfolio={portfolio} />);
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Parcours' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'À propos' })).not.toBeInTheDocument();
   });
 
   it('swaps the page after the static burst when the hash changes', () => {
     const { container } = render(<App portfolio={portfolio} />);
 
-    showHash('parcours');
+    showHash('blog');
 
-    expect(screen.getByRole('heading', { name: 'Parcours' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Blog' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
     expect(container.querySelector('.page-static')).toBeInTheDocument();
   });
@@ -51,7 +51,7 @@ describe('App', () => {
     render(<App portfolio={portfolio} />);
 
     fireEvent.keyDown(document, { key: 'ArrowRight' });
-    expect(window.location.hash).toBe('#parcours');
+    expect(window.location.hash).toBe('#a-propos');
   });
 
   it('ignores unknown hashes such as the skip link target', () => {

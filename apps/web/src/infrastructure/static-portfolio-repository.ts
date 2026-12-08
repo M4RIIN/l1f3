@@ -8,7 +8,7 @@ const fictionalPortfolio: Portfolio = {
     role: 'Architecte logiciel',
     tagline: 'Je dessine des logiciels comme on dessinait l’an 2000 en 1965 : en grand, à la règle, avec un optimisme têtu.',
     introduction:
-      "Quatorze ans à démonter des systèmes qui devaient « tenir cinq ans » et tenaient dix. J'aime les frontières nettes, les tests qui font peur et les noms de variables que l'on comprend à minuit. Ce site range mon parcours, mes chantiers et mes notes.",
+      "Quatorze ans à démonter des systèmes qui devaient « tenir cinq ans » et tenaient dix. J'aime les frontières nettes, les tests qui font peur et les noms de variables que l'on comprend à minuit. Ce site range mon parcours, mes notes et mes projets.",
     facts: [
       { value: '14 ans', label: 'à dessiner des systèmes' },
       { value: '27', label: 'systèmes livrés en production' },
@@ -36,6 +36,32 @@ const fictionalPortfolio: Portfolio = {
       title: 'Développeur full-stack',
       summary:
         "Premiers produits web de bout en bout, de l'atelier de cadrage à la maintenance. Goût durable pour les petites équipes.",
+    },
+  ],
+  posts: [
+    {
+      date: '12 NOV 2026',
+      topic: 'Architecture',
+      title: 'Pourquoi je dessine toujours la frontière avant le domaine',
+      summary:
+        "Une frontière nette se corrige en une soirée, un domaine mal découpé en un trimestre. Retour sur trois refontes où l'ordre a tout changé.",
+      readingMinutes: 7,
+    },
+    {
+      date: '03 SEP 2026',
+      topic: 'Tests',
+      title: 'Des tests qui font peur, et pourquoi on les garde',
+      summary:
+        "Un bon test échoue bruyamment et dit pourquoi. Ma méthode pour écrire ceux que l'équipe n'ose plus supprimer.",
+      readingMinutes: 5,
+    },
+    {
+      date: '20 MAI 2026',
+      topic: 'Carnet',
+      title: 'Noter les décisions : le journal qui évite les débats en boucle',
+      summary:
+        "Comment une page par décision d'architecture a remplacé trois réunions mensuelles, et ce qu'il faut y écrire.",
+      readingMinutes: 4,
     },
   ],
   projects: [

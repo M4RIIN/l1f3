@@ -8,7 +8,8 @@ import { StatusBar } from './layout/StatusBar';
 import { usePageNavigation } from './layout/usePageNavigation';
 import { navigationEntries } from './navigation';
 import { ContactSection } from './sections/ContactSection';
-import { ExperienceSection } from './sections/ExperienceSection';
+import { AboutSection } from './sections/AboutSection';
+import { BlogSection } from './sections/BlogSection';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
@@ -23,8 +24,9 @@ export function App({ portfolio }: AppProps) {
 
   const pages: Record<string, ReactNode> = {
     presentation: <HeroSection identity={portfolio.identity} />,
-    parcours: <ExperienceSection experiences={portfolio.experiences} />,
-    realisations: <ProjectsSection projects={portfolio.projects} />,
+    'a-propos': <AboutSection experiences={portfolio.experiences} />,
+    blog: <BlogSection posts={portfolio.posts} />,
+    projets: <ProjectsSection projects={portfolio.projects} />,
     competences: <SkillsSection skillGroups={portfolio.skillGroups} />,
     contact: <ContactSection contact={portfolio.contact} />,
   };

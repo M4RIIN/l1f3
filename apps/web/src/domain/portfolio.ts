@@ -27,6 +27,14 @@ export interface Project {
   stack: string[];
 }
 
+export interface BlogPost {
+  date: string;
+  topic: string;
+  title: string;
+  summary: string;
+  readingMinutes: number;
+}
+
 export const MAX_SKILL_LEVEL = 5;
 
 export interface Skill {
@@ -47,6 +55,7 @@ export interface ContactDetails {
 export interface Portfolio {
   identity: Identity;
   experiences: Experience[];
+  posts: BlogPost[];
   projects: Project[];
   skillGroups: SkillGroup[];
   contact: ContactDetails;

@@ -9,7 +9,7 @@ interface SkillsSectionProps {
 
 export function SkillsSection({ skillGroups }: SkillsSectionProps) {
   return (
-    <Section id="competences" number="04" title="Compétences">
+    <Section id="competences" number="05" title="Compétences">
       <div className="skills">
         <div className="skills__plate">
           <WireStack />

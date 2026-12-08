@@ -29,7 +29,8 @@
   --space-24: 96px;
   --content-width: 72ch;
   --layout-width: 1200px;
-  --header-height: 64px;
+  --header-height: 56px;
+  --status-height: 24px;
   --duration: 160ms;
   --rule: 2px;
   --cut: 18px;

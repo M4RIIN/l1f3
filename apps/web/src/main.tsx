@@ -1,5 +1,4 @@
-import '@fontsource/fraunces/400-italic.css';
-import '@fontsource/fraunces/600.css';
+import '@fontsource/michroma/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-sans/400.css';

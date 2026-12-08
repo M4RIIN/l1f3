@@ -65,9 +65,31 @@ const fictionalPortfolio: Portfolio = {
     },
   ],
   skillGroups: [
-    { label: 'Architecture', items: ['Domain-driven design', 'Architecture hexagonale', 'Événements de domaine'] },
-    { label: 'Développement', items: ['TypeScript', 'NestJS', 'React', 'PostgreSQL'] },
-    { label: 'Pratiques', items: ['Développement piloté par les tests', 'Revue de code', 'Mentorat'] },
+    {
+      label: 'Architecture',
+      skills: [
+        { name: 'Domain-driven design', level: 5 },
+        { name: 'Architecture hexagonale', level: 5 },
+        { name: 'Événements de domaine', level: 4 },
+      ],
+    },
+    {
+      label: 'Développement',
+      skills: [
+        { name: 'TypeScript', level: 5 },
+        { name: 'NestJS', level: 4 },
+        { name: 'React', level: 4 },
+        { name: 'PostgreSQL', level: 3 },
+      ],
+    },
+    {
+      label: 'Pratiques',
+      skills: [
+        { name: 'Développement piloté par les tests', level: 5 },
+        { name: 'Revue de code', level: 4 },
+        { name: 'Mentorat', level: 4 },
+      ],
+    },
   ],
   contact: {
     email: 'bonjour@l1f3.example',

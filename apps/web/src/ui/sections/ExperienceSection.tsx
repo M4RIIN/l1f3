@@ -8,18 +8,28 @@ interface ExperienceSectionProps {
 export function ExperienceSection({ experiences }: ExperienceSectionProps) {
   return (
     <Section id="parcours" number="02" title="Parcours">
-      <ol className="entry-list">
-        {experiences.map(({ period, organisation, title, summary }) => (
-          <li key={period} className="entry">
-            <p className="meta entry__meta">{period}</p>
-            <div className="entry__body">
-              <h3>{title}</h3>
-              <p className="entry__org">{organisation}</p>
-              <p>{summary}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <table className="ledger">
+        <thead>
+          <tr>
+            <th scope="col">Période</th>
+            <th scope="col">Organisme</th>
+            <th scope="col">Fonction</th>
+            <th scope="col">Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          {experiences.map(({ period, organisation, title, summary }) => (
+            <tr key={period}>
+              <td data-label="Période">{period}</td>
+              <td data-label="Organisme">{organisation}</td>
+              <th scope="row" data-label="Fonction">
+                {title}
+              </th>
+              <td data-label="Observations">{summary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </Section>
   );
 }

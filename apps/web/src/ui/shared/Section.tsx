@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { Spark } from './Spark';
 
 interface SectionProps {
   id: string;
@@ -15,11 +14,14 @@ export function Section({ id, number, title, children }: SectionProps) {
     <section id={id} className="section" aria-labelledby={headingId}>
       <div className="wrap">
         <header className="section__head">
-          <p className="meta meta--signal section__number">
-            <Spark />
+          <span className="section__numeral" aria-hidden="true">
             {number}
-          </p>
-          <h2 id={headingId}>{title}</h2>
+          </span>
+          <div className="section__title">
+            <p className="meta meta--signal">Fiche n° {number} / Dossier 001</p>
+            <h2 id={headingId}>{title}</h2>
+          </div>
+          <span className="section__hatch" aria-hidden="true" />
         </header>
         <div className="section__body">{children}</div>
       </div>

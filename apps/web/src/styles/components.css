@@ -1,0 +1,234 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-6);
+  background: transparent;
+  color: var(--text);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    border-color var(--duration),
+    color var(--duration),
+    transform var(--duration);
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button--primary:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.button--ghost {
+  border-color: transparent;
+}
+
+
+.button--small {
+  font-size: 0.8125rem;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 599px) {
+  .hero__actions .button {
+    width: 100%;
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border: var(--stroke) solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.entry-list {
+  border-top: var(--stroke) solid var(--border);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-8);
+  border-bottom: var(--stroke) solid var(--border);
+  position: relative;
+  transition: background-color var(--duration), padding-left var(--duration);
+}
+
+.entry::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 0;
+  background: var(--accent);
+  transition: width var(--duration);
+}
+
+.entry:hover::before {
+  width: 2px;
+}
+
+.entry:hover {
+  padding-left: var(--space-4);
+}
+
+.entry__body {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--content-width);
+}
+
+.entry__org {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .entry {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.skill-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.skill-group {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-top: var(--space-4);
+  border-top: var(--stroke) solid var(--accent);
+}
+
+.skill-group li {
+  padding-block: var(--space-2);
+  border-bottom: var(--stroke) solid var(--border);
+}
+
+@media (min-width: 720px) {
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.contact__availability {
+  max-width: 48ch;
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+}
+
+.contact__mail {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.125rem, 4.4vw, 2.25rem);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.contact__mail:hover {
+  color: var(--text);
+}
+
+.portrait {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 360px;
+}
+
+.portrait__screen {
+  position: relative;
+  width: 100%;
+  border: var(--stroke) solid var(--border);
+  padding: var(--space-3);
+  background: var(--surface);
+}
+
+.portrait__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 315 / 311;
+}
+
+.portrait__scanlines {
+  position: absolute;
+  inset: var(--space-3);
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.14) 2px 3px);
+}
+
+.portrait__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+}
+
+.portrait__corner--tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.portrait__corner--br {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+[data-enter] > *,
+[data-enter] > div > * {
+  animation: enter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}

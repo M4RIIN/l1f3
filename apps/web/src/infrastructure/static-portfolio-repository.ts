@@ -17,6 +17,7 @@ const fictionalPortfolio: Portfolio = {
   },
   experiences: [
     {
+      slug: 'atelier-halcyon',
       period: '2023 — aujourd’hui',
       organisation: 'Atelier Halcyon',
       title: 'Architecte principal',
@@ -24,6 +25,7 @@ const fictionalPortfolio: Portfolio = {
         "Refonte d'une plateforme de logistique en domaines autonomes. Réduction de moitié du délai entre une idée et sa mise en production.",
     },
     {
+      slug: 'compagnie-meridian',
       period: '2018 — 2023',
       organisation: 'Compagnie Meridian',
       title: 'Ingénieur logiciel senior',
@@ -31,6 +33,7 @@ const fictionalPortfolio: Portfolio = {
         "Conception d'un moteur de tarification événementiel, de la modélisation du domaine jusqu'à l'exploitation.",
     },
     {
+      slug: 'studio-ferrite',
       period: '2013 — 2018',
       organisation: 'Studio Ferrite',
       title: 'Développeur full-stack',
@@ -40,6 +43,7 @@ const fictionalPortfolio: Portfolio = {
   ],
   posts: [
     {
+      slug: 'frontiere-avant-domaine',
       date: '12 NOV 2026',
       topic: 'Architecture',
       title: 'Pourquoi je dessine toujours la frontière avant le domaine',
@@ -48,6 +52,7 @@ const fictionalPortfolio: Portfolio = {
       readingMinutes: 7,
     },
     {
+      slug: 'tests-qui-font-peur',
       date: '03 SEP 2026',
       topic: 'Tests',
       title: 'Des tests qui font peur, et pourquoi on les garde',
@@ -56,6 +61,7 @@ const fictionalPortfolio: Portfolio = {
       readingMinutes: 5,
     },
     {
+      slug: 'journal-des-decisions',
       date: '20 MAI 2026',
       topic: 'Carnet',
       title: 'Noter les décisions : le journal qui évite les débats en boucle',
@@ -66,6 +72,7 @@ const fictionalPortfolio: Portfolio = {
   ],
   projects: [
     {
+      slug: 'vigie',
       code: 'LOG_001',
       year: '2025',
       title: 'Vigie, tour de contrôle logistique',
@@ -74,6 +81,7 @@ const fictionalPortfolio: Portfolio = {
       stack: ['NestJS', 'PostgreSQL', 'React'],
     },
     {
+      slug: 'cadran',
       code: 'LOG_002',
       year: '2023',
       title: 'Cadran, moteur de tarification',
@@ -82,6 +90,7 @@ const fictionalPortfolio: Portfolio = {
       stack: ['TypeScript', 'Event sourcing'],
     },
     {
+      slug: 'almanach',
       code: 'LOG_003',
       year: '2021',
       title: 'Almanach, base de connaissances',
@@ -92,6 +101,7 @@ const fictionalPortfolio: Portfolio = {
   ],
   skillGroups: [
     {
+      slug: 'architecture',
       label: 'Architecture',
       skills: [
         { name: 'Domain-driven design', level: 5 },
@@ -100,6 +110,7 @@ const fictionalPortfolio: Portfolio = {
       ],
     },
     {
+      slug: 'developpement',
       label: 'Développement',
       skills: [
         { name: 'TypeScript', level: 5 },
@@ -109,6 +120,7 @@ const fictionalPortfolio: Portfolio = {
       ],
     },
     {
+      slug: 'pratiques',
       label: 'Pratiques',
       skills: [
         { name: 'Développement piloté par les tests', level: 5 },

@@ -4,6 +4,11 @@ export interface NavigationEntry {
   target: string;
 }
 
+export interface Route {
+  pageIndex: number;
+  subSlug: string | undefined;
+}
+
 export const navigationEntries: NavigationEntry[] = [
   { key: 'F1', label: 'Présentation', target: 'presentation' },
   { key: 'F2', label: 'À propos', target: 'a-propos' },
@@ -13,6 +18,12 @@ export const navigationEntries: NavigationEntry[] = [
   { key: 'F6', label: 'Contact', target: 'contact' },
 ];
 
-export function findEntryIndex(target: string): number {
-  return navigationEntries.findIndex((entry) => entry.target === target);
+export function parseRoute(hash: string): Route | undefined {
+  const [target, subSlug] = hash.split('/');
+  const pageIndex = navigationEntries.findIndex((entry) => entry.target === target);
+  return pageIndex < 0 ? undefined : { pageIndex, subSlug };
+}
+
+export function branchHash(target: string, subSlug: string): string {
+  return `#${target}/${subSlug}`;
 }

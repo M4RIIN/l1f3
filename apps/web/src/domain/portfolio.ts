@@ -13,6 +13,7 @@ export interface Fact {
 }
 
 export interface Experience {
+  slug: string;
   period: string;
   organisation: string;
   title: string;
@@ -20,6 +21,7 @@ export interface Experience {
 }
 
 export interface Project {
+  slug: string;
   code: string;
   year: string;
   title: string;
@@ -28,6 +30,7 @@ export interface Project {
 }
 
 export interface BlogPost {
+  slug: string;
   date: string;
   topic: string;
   title: string;
@@ -43,6 +46,7 @@ export interface Skill {
 }
 
 export interface SkillGroup {
+  slug: string;
   label: string;
   skills: Skill[];
 }

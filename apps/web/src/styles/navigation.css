@@ -161,12 +161,6 @@
   }
 }
 
-@media (max-width: 699px) {
-  .post__reading {
-    display: none;
-  }
-}
-
 @media (max-height: 700px) {
   .section__title .meta,
   .section__hatch {
@@ -185,26 +179,12 @@
     gap: var(--space-2);
   }
 
-  .skill-group li {
-    padding-block: 0;
+  .branch {
+    min-height: 48px;
+    padding-block: var(--space-2);
   }
 
-  .terminal__detail .tags {
-    display: none;
-  }
-}
-
-@media (max-height: 700px) and (max-width: 959px) {
-  .ledger td:last-child {
-    display: none;
-  }
-
-  .ledger td:nth-child(2) {
-    padding-bottom: var(--space-2);
-  }
-
-  .terminal__detail p:not(.terminal__code),
-  .post__summary {
+  .branch__note {
     display: none;
   }
 }

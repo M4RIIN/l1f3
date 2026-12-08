@@ -1,6 +1,7 @@
 import { SkillGroup } from '../../domain/portfolio';
 import { Section } from '../shared/Section';
-import { WireGlobe } from '../shared/WireGlobe';
+import { SkillMeter } from '../shared/SkillMeter';
+import { WireStack } from '../shared/WireStack';
 
 interface SkillsSectionProps {
   skillGroups: SkillGroup[];
@@ -11,17 +12,20 @@ export function SkillsSection({ skillGroups }: SkillsSectionProps) {
     <Section id="competences" number="04" title="Compétences">
       <div className="skills">
         <div className="skills__plate">
-          <WireGlobe />
+          <WireStack />
         </div>
         <div className="skills__groups">
-          {skillGroups.map(({ label, items }) => (
+          {skillGroups.map(({ label, skills }) => (
             <div key={label} className="skill-group">
               <h3>{label}</h3>
-              <ol>
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
+              <ul>
+                {skills.map(({ name, level }) => (
+                  <li key={name}>
+                    <span>{name}</span>
+                    <SkillMeter level={level} />
+                  </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           ))}
         </div>

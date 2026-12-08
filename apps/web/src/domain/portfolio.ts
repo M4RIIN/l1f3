@@ -27,9 +27,16 @@ export interface Project {
   stack: string[];
 }
 
+export const MAX_SKILL_LEVEL = 5;
+
+export interface Skill {
+  name: string;
+  level: number;
+}
+
 export interface SkillGroup {
   label: string;
-  items: string[];
+  skills: Skill[];
 }
 
 export interface ContactDetails {

@@ -1,13 +1,13 @@
 export interface NavigationEntry {
-  number: string;
+  key: string;
   label: string;
   target: string;
 }
 
 export const navigationEntries: NavigationEntry[] = [
-  { number: '01', label: 'Présentation', target: 'presentation' },
-  { number: '02', label: 'Parcours', target: 'parcours' },
-  { number: '03', label: 'Réalisations', target: 'realisations' },
-  { number: '04', label: 'Compétences', target: 'competences' },
-  { number: '05', label: 'Contact', target: 'contact' },
+  { key: 'F1', label: 'Présentation', target: 'presentation' },
+  { key: 'F2', label: 'Parcours', target: 'parcours' },
+  { key: 'F3', label: 'Réalisations', target: 'realisations' },
+  { key: 'F4', label: 'Compétences', target: 'competences' },
+  { key: 'F5', label: 'Contact', target: 'contact' },
 ];

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { navigationEntries } from '../navigation';
-import { Spark } from '../shared/Spark';
+import { Crosshair } from '../shared/Crosshair';
 import { ThemeToggle } from './ThemeToggle';
 
 interface SiteHeaderProps {
@@ -22,7 +22,7 @@ export function SiteHeader({ handle }: SiteHeaderProps) {
     <header className="site-header" data-menu-open={menuOpen}>
       <div className="wrap site-header__bar">
         <a className="site-header__brand" href="#presentation" onClick={closeMenu}>
-          <Spark />
+          <Crosshair />
           {handle}
         </a>
         <button
@@ -36,10 +36,10 @@ export function SiteHeader({ handle }: SiteHeaderProps) {
         </button>
         <nav id="navigation-principale" className="site-header__nav" aria-label="Principale">
           <ul>
-            {navigationEntries.map(({ number, label, target }) => (
+            {navigationEntries.map(({ key, label, target }) => (
               <li key={target}>
-                <a href={`#${target}`} onClick={closeMenu}>
-                  <span className="meta">{number}</span> {label}
+                <a className="function-key" href={`#${target}`} onClick={closeMenu}>
+                  <kbd>{key}</kbd> {label}
                 </a>
               </li>
             ))}

@@ -9,13 +9,20 @@ const somePortfolio: Portfolio = {
     role: 'Rôle',
     tagline: 'Slogan',
     introduction: 'Intro',
+    biography: [],
     facts: [],
   },
   experiences: [],
   posts: [],
   projects: [],
   skillGroups: [],
-  contact: { email: 'test@questboard.test', availability: 'Disponible' },
+  contact: {
+    email: 'test@questboard.test',
+    availability: 'Disponible',
+    responseTime: 'Vite',
+    location: 'Ici',
+    topics: [],
+  },
 };
 
 describe('GetPortfolio', () => {

@@ -153,38 +153,22 @@
 
 @media (max-width: 599px) {
   .pager__label {
-    display: none;
-  }
+        display: none;
+      }
 
   .pager__button {
-    min-width: 56px;
-  }
+        min-width: 56px;
+      }
+
 }
 
 @media (max-height: 700px) {
-  .section__title .meta,
-  .section__hatch {
-    display: none;
-  }
-
-  .section__head {
-    margin-bottom: var(--space-2);
-  }
-
   .sheet__cell--main {
-    padding-block: var(--space-2);
-  }
+        padding-block: var(--space-2);
+      }
 
   .hero__text {
-    gap: var(--space-2);
-  }
+        gap: var(--space-2);
+      }
 
-  .branch {
-    min-height: 48px;
-    padding-block: var(--space-2);
-  }
-
-  .branch__note {
-    display: none;
-  }
 }

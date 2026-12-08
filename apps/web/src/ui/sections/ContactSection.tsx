@@ -1,5 +1,4 @@
 import { ContactDetails } from '../../domain/portfolio';
-import { PerspectiveGrid } from '../shared/PerspectiveGrid';
 import { Section } from '../shared/Section';
 
 interface ContactSectionProps {
@@ -8,7 +7,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ contact }: ContactSectionProps) {
   return (
-    <Section id="contact" number="06" title="Contact">
+    <Section id="contact" number="06" title="Contact" path={['contact']} command="cat telegramme.txt">
       <div className="contact">
         <div className="telegram cut-box">
           <p className="telegram__head">Télégramme · Priorité</p>
@@ -29,8 +28,23 @@ export function ContactSection({ contact }: ContactSectionProps) {
             <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div className="contact__horizon">
-          <PerspectiveGrid />
+        <div className="contact__panel">
+          <dl className="contact__facts">
+            <div>
+              <dt>Délai</dt>
+              <dd>{contact.responseTime}</dd>
+            </div>
+            <div>
+              <dt>Lieu</dt>
+              <dd>{contact.location}</dd>
+            </div>
+          </dl>
+          <h3>Pour quoi m’écrire</h3>
+          <ul className="contact__topics">
+            {contact.topics.map((topic) => (
+              <li key={topic}>{topic}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>

@@ -1,7 +1,9 @@
 import { Project } from '../../domain/portfolio';
-import { BranchList } from '../shared/BranchList';
-import { CrtScreen } from '../shared/CrtScreen';
+import { BranchHub } from '../shared/BranchHub';
+import { Dossier } from '../shared/Dossier';
+import { Preview } from '../shared/Preview';
 import { Section } from '../shared/Section';
+import { Siblings } from '../shared/Siblings';
 import { branchNumber, findBranchIndex } from '../shared/branches';
 
 interface ProjectsSectionProps {
@@ -15,30 +17,31 @@ export function ProjectsSection({ projects, subSlug }: ProjectsSectionProps) {
   const index = findBranchIndex(projects, subSlug);
 
   if (index < 0) {
-    const items = projects.map(({ slug, code, title, year }) => ({ slug, meta: code, label: title, note: year }));
+    const items = projects.map(({ slug, code, title, year, summary, stack }) => ({
+      slug,
+      meta: code,
+      label: title,
+      note: year,
+      preview: <Preview title={title} text={summary} tags={stack} />,
+    }));
     return (
-      <Section id="projets" number={SECTION_NUMBER} title="Projets">
-        <CrtScreen title="* Journal des projets *" indicator={`${projects.length} ENTRÉES`}>
-          <BranchList target="projets" label="Projets" items={items} />
-        </CrtScreen>
+      <Section id="projets" number={SECTION_NUMBER} title="Projets" path={['projets']} command="ls -l projets/">
+        <BranchHub target="projets" label="Projets" items={items} />
       </Section>
     );
   }
 
-  const { code, year, title, summary, stack } = projects[index];
+  const { slug, code, year, title, summary, insights, stack } = projects[index];
   return (
-    <Section id="projets" number={branchNumber(SECTION_NUMBER, index)} title="Projets">
-      <CrtScreen title={`* ${code} *`} indicator={year}>
-        <article className="project-detail">
-          <h3>{title}</h3>
-          <p>{summary}</p>
-          <ul className="tags" aria-label="Technologies">
-            {stack.map((technology) => (
-              <li key={technology}>[{technology}]</li>
-            ))}
-          </ul>
-        </article>
-      </CrtScreen>
+    <Section
+      id="projets"
+      number={branchNumber(SECTION_NUMBER, index)}
+      title="Projets"
+      path={['projets', slug]}
+      command={`cat ${slug}.txt`}
+    >
+      <Dossier leftStrip={code} rightStrip={year} title={title} lede={summary} insights={insights} tags={stack} />
+      <Siblings target="projets" items={projects.map(({ slug, year }) => ({ slug, meta: year }))} currentSlug={slug} />
     </Section>
   );
 }

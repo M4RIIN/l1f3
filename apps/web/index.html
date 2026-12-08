@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="paper">
+<html lang="fr" data-theme="paper" data-crt="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,6 +14,7 @@
       try {
         var stored = localStorage.getItem("theme");
         if (stored === "dark") document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("crt") === "off") document.documentElement.dataset.crt = "off";
       } catch (_) {}
     </script>
   </head>

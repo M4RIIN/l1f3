@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { navigationEntries } from '../navigation';
 import { Crosshair } from '../shared/Crosshair';
+import { CrtToggle } from './CrtToggle';
 import { ThemeToggle } from './ThemeToggle';
 
 interface SiteHeaderProps {
@@ -45,6 +46,7 @@ export function SiteHeader({ handle }: SiteHeaderProps) {
             ))}
           </ul>
           <ThemeToggle />
+          <CrtToggle />
         </nav>
       </div>
     </header>

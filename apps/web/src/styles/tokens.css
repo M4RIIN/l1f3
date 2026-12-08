@@ -7,6 +7,13 @@
   --text: #e5dcc9;
   --muted: #b5a68d;
   --on-accent: #151410;
+  --signal: #d98e4a;
+  --crt-bg: #151410;
+  --crt-bezel: #302b23;
+  --crt-text: #e5dcc9;
+  --crt-accent: #c4a779;
+  --crt-bright: #e8c58a;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --radius: 0px;
@@ -35,6 +42,7 @@
   --muted: #554a38;
   --accent: #604522;
   --on-accent: #e5dcc9;
+  --signal: #9a3a17;
 }
 
 @media (prefers-reduced-motion: reduce) {

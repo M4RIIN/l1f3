@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { navigationEntries } from '../navigation';
+import { Spark } from '../shared/Spark';
 import { ThemeToggle } from './ThemeToggle';
 
 interface SiteHeaderProps {
@@ -21,7 +22,8 @@ export function SiteHeader({ handle }: SiteHeaderProps) {
     <header className="site-header" data-menu-open={menuOpen}>
       <div className="wrap site-header__bar">
         <a className="site-header__brand" href="#presentation" onClick={closeMenu}>
-          {handle} / archives
+          <Spark />
+          {handle}
         </a>
         <button
           type="button"

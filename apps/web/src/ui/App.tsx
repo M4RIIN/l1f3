@@ -1,6 +1,7 @@
 import { Portfolio } from '../domain/portfolio';
 import { SiteFooter } from './layout/SiteFooter';
 import { SiteHeader } from './layout/SiteHeader';
+import { StatusBar } from './layout/StatusBar';
 import { ContactSection } from './sections/ContactSection';
 import { ExperienceSection } from './sections/ExperienceSection';
 import { HeroSection } from './sections/HeroSection';
@@ -17,6 +18,7 @@ export function App({ portfolio }: AppProps) {
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
+      <StatusBar />
       <SiteHeader handle={portfolio.identity.handle} />
       <main id="contenu">
         <HeroSection identity={portfolio.identity} />

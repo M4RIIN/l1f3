@@ -1,7 +1,12 @@
+import { ReactNode } from 'react';
 import { Portfolio } from '../domain/portfolio';
+import { PageStatic } from './layout/PageStatic';
+import { Pager } from './layout/Pager';
 import { SiteFooter } from './layout/SiteFooter';
 import { SiteHeader } from './layout/SiteHeader';
 import { StatusBar } from './layout/StatusBar';
+import { usePageNavigation } from './layout/usePageNavigation';
+import { navigationEntries } from './navigation';
 import { ContactSection } from './sections/ContactSection';
 import { ExperienceSection } from './sections/ExperienceSection';
 import { HeroSection } from './sections/HeroSection';
@@ -13,21 +18,35 @@ interface AppProps {
 }
 
 export function App({ portfolio }: AppProps) {
+  const { pageIndex, staticBurst } = usePageNavigation();
+  const { target, label } = navigationEntries[pageIndex];
+
+  const pages: Record<string, ReactNode> = {
+    presentation: <HeroSection identity={portfolio.identity} />,
+    parcours: <ExperienceSection experiences={portfolio.experiences} />,
+    realisations: <ProjectsSection projects={portfolio.projects} />,
+    competences: <SkillsSection skillGroups={portfolio.skillGroups} />,
+    contact: <ContactSection contact={portfolio.contact} />,
+  };
+
   return (
-    <>
+    <div className="app">
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
       <StatusBar />
-      <SiteHeader handle={portfolio.identity.handle} />
-      <main id="contenu">
-        <HeroSection identity={portfolio.identity} />
-        <ExperienceSection experiences={portfolio.experiences} />
-        <ProjectsSection projects={portfolio.projects} />
-        <SkillsSection skillGroups={portfolio.skillGroups} />
-        <ContactSection contact={portfolio.contact} />
+      <SiteHeader handle={portfolio.identity.handle} currentTarget={target} />
+      <main id="contenu" className="stage">
+        <div key={target} className="page">
+          {pages[target]}
+        </div>
+        <p className="visually-hidden" role="status">
+          Page {label}
+        </p>
       </main>
+      <Pager pageIndex={pageIndex} />
       <SiteFooter handle={portfolio.identity.handle} />
-    </>
+      <PageStatic burst={staticBurst} />
+    </div>
   );
 }

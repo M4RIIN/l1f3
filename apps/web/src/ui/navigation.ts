@@ -11,3 +11,7 @@ export const navigationEntries: NavigationEntry[] = [
   { key: 'F4', label: 'Compétences', target: 'competences' },
   { key: 'F5', label: 'Contact', target: 'contact' },
 ];
+
+export function findEntryIndex(target: string): number {
+  return navigationEntries.findIndex((entry) => entry.target === target);
+}

@@ -6,9 +6,10 @@ import { ThemeToggle } from './ThemeToggle';
 
 interface SiteHeaderProps {
   handle: string;
+  currentTarget: string;
 }
 
-export function SiteHeader({ handle }: SiteHeaderProps) {
+export function SiteHeader({ handle, currentTarget }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -39,7 +40,12 @@ export function SiteHeader({ handle }: SiteHeaderProps) {
           <ul>
             {navigationEntries.map(({ key, label, target }) => (
               <li key={target}>
-                <a className="function-key" href={`#${target}`} onClick={closeMenu}>
+                <a
+                  className="function-key"
+                  href={`#${target}`}
+                  aria-current={target === currentTarget ? 'page' : undefined}
+                  onClick={closeMenu}
+                >
                   <kbd>{key}</kbd> {label}
                 </a>
               </li>

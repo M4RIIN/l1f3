@@ -1,0 +1,12 @@
+{
+  "name": "l1f3",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:api": "npm run start:dev -w @l1f3/api",
+    "dev:web": "npm run dev -w @l1f3/web",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

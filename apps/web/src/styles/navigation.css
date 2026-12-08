@@ -161,6 +161,12 @@
   }
 }
 
+@media (max-width: 699px) {
+  .post__reading {
+    display: none;
+  }
+}
+
 @media (max-height: 700px) {
   .section__title .meta,
   .section__hatch {
@@ -197,7 +203,8 @@
     padding-bottom: var(--space-2);
   }
 
-  .terminal__detail p:not(.terminal__code) {
+  .terminal__detail p:not(.terminal__code),
+  .post__summary {
     display: none;
   }
 }

@@ -8,7 +8,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ contact }: ContactSectionProps) {
   return (
-    <Section id="contact" number="05" title="Contact">
+    <Section id="contact" number="06" title="Contact">
       <div className="contact">
         <div className="telegram cut-box">
           <p className="telegram__head">Télégramme · Priorité</p>

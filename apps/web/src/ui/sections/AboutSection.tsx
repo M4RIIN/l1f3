@@ -1,13 +1,13 @@
 import { Experience } from '../../domain/portfolio';
 import { Section } from '../shared/Section';
 
-interface ExperienceSectionProps {
+interface AboutSectionProps {
   experiences: Experience[];
 }
 
-export function ExperienceSection({ experiences }: ExperienceSectionProps) {
+export function AboutSection({ experiences }: AboutSectionProps) {
   return (
-    <Section id="parcours" number="02" title="Parcours">
+    <Section id="a-propos" number="02" title="À propos">
       <table className="ledger">
         <thead>
           <tr>

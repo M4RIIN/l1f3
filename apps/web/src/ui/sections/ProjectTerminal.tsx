@@ -23,7 +23,7 @@ export function ProjectTerminal({ projects }: ProjectTerminalProps) {
   };
 
   return (
-    <CrtScreen title="* Journal des réalisations *" indicator={`${projects.length} ENTRÉES`}>
+    <CrtScreen title="* Journal des projets *" indicator={`${projects.length} ENTRÉES`}>
       <div className="terminal">
         <div className="terminal__index">
           <p className="terminal__head" aria-hidden="true">
@@ -31,7 +31,7 @@ export function ProjectTerminal({ projects }: ProjectTerminalProps) {
             <span>Intitulé</span>
             <span>An</span>
           </p>
-          <ul className="terminal__list" aria-label="Réalisations" onKeyDown={moveSelection}>
+          <ul className="terminal__list" aria-label="Projets" onKeyDown={moveSelection}>
             {projects.map(({ code, title, year }, index) => (
               <li key={code}>
                 <button

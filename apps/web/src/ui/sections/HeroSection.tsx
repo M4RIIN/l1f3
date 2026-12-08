@@ -50,8 +50,8 @@ export function HeroSection({ identity }: HeroSectionProps) {
               <a className="button button--primary" href="#contact">
                 Écrire à {firstName}
               </a>
-              <a className="button" href="#realisations">
-                Ouvrir le journal
+              <a className="button" href="#projets">
+                Voir les projets
               </a>
             </div>
           </div>

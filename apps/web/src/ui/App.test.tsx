@@ -105,3 +105,26 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 });
+
+describe('App SEO', () => {
+  beforeEach(() => {
+    window.location.hash = '';
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+  });
+
+  it('puts the opened journal entry in the document title', () => {
+    render(<App portfolio={portfolio} />);
+
+    act(() => {
+      window.location.hash = 'journal-de-bord/tests-qui-font-peur';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(document.title).toContain('Des tests qui font peur');
+    expect(document.head.querySelector('script[type="application/ld+json"]')?.textContent).toContain('BlogPosting');
+  });
+});

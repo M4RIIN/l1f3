@@ -94,6 +94,7 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'jour-1-naufrage',
       date: 'JOUR 1',
+      publishedOn: '2026-12-08',
       topic: 'Survie',
       title: 'Jour 1 : échoué sur un code qui se dégrade tout seul',
       summary:
@@ -141,6 +142,7 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'frontiere-avant-domaine',
       date: '12 NOV 2026',
+      publishedOn: '2026-11-12',
       topic: 'Architecture',
       title: 'Pourquoi je dessine toujours la frontière avant le domaine',
       summary:
@@ -169,6 +171,7 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'tests-qui-font-peur',
       date: '03 SEP 2026',
+      publishedOn: '2026-09-03',
       topic: 'Tests',
       title: 'Des tests qui font peur, et pourquoi on les garde',
       summary:
@@ -195,6 +198,7 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'journal-des-decisions',
       date: '20 MAI 2026',
+      publishedOn: '2026-05-20',
       topic: 'Carnet',
       title: 'Noter les décisions : le journal qui évite les débats en boucle',
       summary:

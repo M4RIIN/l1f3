@@ -2,17 +2,14 @@ import { Skill, SkillGroup } from '../../domain/portfolio';
 
 export const TREE_WIDTH = 1000;
 export const TREE_HEIGHT = 520;
-export const TREE_RING_RADII = [130, 290, 430];
 
-const ROOT = { x: 500, y: 480 };
-const FAMILY_STRETCH = 1.8;
-export const LEAF_STRETCH = 1.3;
-const NEAR_FAMILY_RADIUS = 100;
-const FAR_FAMILY_RADIUS = 165;
-const FIRST_FAMILY_ANGLE = 150;
-const LAST_FAMILY_ANGLE = 30;
-const FIRST_LEAF_RADIUS = 290;
-const LEAF_RADIUS_STEP = 48;
+const ROOT = { x: 500, y: 490 };
+const FAMILY_ROW_Y = 415;
+const SKILL_ROW_STEP = 75;
+const SIDE_MARGIN = 85;
+const RAISED_COLUMN_LIFT = 38;
+
+export const ROW_GUIDE_HEIGHTS = [FAMILY_ROW_Y, FAMILY_ROW_Y - SKILL_ROW_STEP, FAMILY_ROW_Y - 2 * SKILL_ROW_STEP, FAMILY_ROW_Y - 3 * SKILL_ROW_STEP];
 
 export interface Point {
   x: number;
@@ -26,44 +23,13 @@ export interface PositionedSkill extends Point {
 export interface PositionedGroup extends Point {
   slug: string;
   label: string;
+  relatedTo: string[];
   skills: PositionedSkill[];
 }
 
 export interface SkillTreeLayout {
   root: Point;
   groups: PositionedGroup[];
-}
-
-function pointOnArc(radius: number, angleDegrees: number, stretch: number): Point {
-  const angle = (angleDegrees * Math.PI) / 180;
-  return { x: ROOT.x + radius * stretch * Math.cos(angle), y: ROOT.y - radius * Math.sin(angle) };
-}
-
-function familyAngle(index: number, count: number): number {
-  if (count === 1) return (FIRST_FAMILY_ANGLE + LAST_FAMILY_ANGLE) / 2;
-  const step = (FIRST_FAMILY_ANGLE - LAST_FAMILY_ANGLE) / (count - 1);
-  return FIRST_FAMILY_ANGLE - index * step;
-}
-
-function familyRadius(index: number): number {
-  return index % 2 === 0 ? NEAR_FAMILY_RADIUS : FAR_FAMILY_RADIUS;
-}
-
-function positionSkills(skills: Skill[], angle: number): PositionedSkill[] {
-  return skills.map((skill, index) => ({
-    skill,
-    ...pointOnArc(FIRST_LEAF_RADIUS + index * LEAF_RADIUS_STEP, angle, LEAF_STRETCH),
-  }));
-}
-
-export function layoutSkillTree(groups: SkillGroup[]): SkillTreeLayout {
-  return {
-    root: ROOT,
-    groups: groups.map(({ slug, label, skills }, index) => {
-      const angle = familyAngle(index, groups.length);
-      return { slug, label, ...pointOnArc(familyRadius(index), angle, FAMILY_STRETCH), skills: positionSkills(skills, angle) };
-    }),
-  };
 }
 
 export interface SkillLink {
@@ -73,6 +39,36 @@ export interface SkillLink {
   toPoint: Point;
 }
 
+export interface FamilyLink {
+  key: string;
+  fromPoint: Point;
+  toPoint: Point;
+}
+
+function columnX(index: number, count: number): number {
+  const span = TREE_WIDTH - 2 * SIDE_MARGIN;
+  return count === 1 ? ROOT.x : SIDE_MARGIN + (index * span) / (count - 1);
+}
+
+function columnLift(index: number): number {
+  return index % 2 === 1 ? RAISED_COLUMN_LIFT : 0;
+}
+
+function positionSkills(skills: Skill[], x: number, lift: number): PositionedSkill[] {
+  return skills.map((skill, index) => ({ skill, x, y: FAMILY_ROW_Y - lift - (index + 1) * SKILL_ROW_STEP }));
+}
+
+export function layoutSkillTree(groups: SkillGroup[]): SkillTreeLayout {
+  return {
+    root: ROOT,
+    groups: groups.map(({ slug, label, relatedTo = [], skills }, index) => {
+      const x = columnX(index, groups.length);
+      const lift = columnLift(index);
+      return { slug, label, relatedTo, x, y: FAMILY_ROW_Y - lift, skills: positionSkills(skills, x, lift) };
+    }),
+  };
+}
+
 export function relatedSkillLinks(groups: PositionedGroup[]): SkillLink[] {
   const positioned = groups.flatMap(({ skills }) => skills);
   const byName = new Map(positioned.map((entry) => [entry.skill.name, entry]));
@@ -80,6 +76,16 @@ export function relatedSkillLinks(groups: PositionedGroup[]): SkillLink[] {
     (skill.relatedTo ?? []).flatMap((relatedName) => {
       const related = byName.get(relatedName);
       return related ? [{ from: skill, to: related.skill, fromPoint: { x, y }, toPoint: { x: related.x, y: related.y } }] : [];
+    }),
+  );
+}
+
+export function relatedFamilyLinks(groups: PositionedGroup[]): FamilyLink[] {
+  const bySlug = new Map(groups.map((group) => [group.slug, group]));
+  return groups.flatMap((group) =>
+    group.relatedTo.flatMap((slug) => {
+      const related = bySlug.get(slug);
+      return related ? [{ key: `${group.slug}>${slug}`, fromPoint: group, toPoint: related }] : [];
     }),
   );
 }

@@ -14,6 +14,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/navigation.css';
 import './styles/hud.css';
+import './styles/skill-tree.css';
 import './styles/crt.css';
 
 const portfolio = new GetPortfolio(new StaticPortfolioRepository()).execute();

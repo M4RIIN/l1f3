@@ -77,13 +77,19 @@ describe('App', () => {
     expect(container.querySelectorAll('.page-static')).toHaveLength(burstsBefore);
   });
 
-  it('shows the skills of one family on its entry', () => {
+  it('draws every skill on one tree and opens the skill picked on it', () => {
     render(<App portfolio={portfolio} />);
 
     showHash('competences/pratiques');
 
-    expect(screen.getByText('Mentorat')).toBeInTheDocument();
-    expect(screen.queryByText('NestJS')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Famille Architecture/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Famille Pratiques' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText('Écrire l’échec avant la solution.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /NestJS/ }));
+
+    expect(screen.getByText('Des modules propres, des tests rapides.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /NestJS/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('changes page with the horizontal arrows and entry with the vertical ones', () => {

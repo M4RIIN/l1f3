@@ -15,6 +15,7 @@ import { ContactSection } from './sections/ContactSection';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
+import { useDocumentSeo } from './seo/useDocumentSeo';
 
 interface AppProps {
   portfolio: Portfolio;
@@ -47,6 +48,8 @@ export function App({ portfolio }: AppProps) {
     competences: <SkillsSection skillGroups={portfolio.skillGroups} activeSlug={activeSlug} />,
     contact: <ContactSection contact={portfolio.contact} />,
   };
+
+  useDocumentSeo(portfolio, target, activeSlug);
 
   const pager = buildPager(route, branchSlugs, activeSlug);
   useArrowKeys({

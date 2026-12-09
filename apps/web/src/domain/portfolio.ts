@@ -36,6 +36,7 @@ export interface Chapter {
 export interface JournalEntry {
   slug: string;
   date: string;
+  publishedOn: string;
   topic: string;
   title: string;
   summary: string;

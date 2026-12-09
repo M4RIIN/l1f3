@@ -2,7 +2,7 @@ import { CSSProperties, useState } from 'react';
 import { Skill, SkillGroup } from '../../domain/portfolio';
 import { branchHash } from '../navigation';
 import { SkillMeter } from './SkillMeter';
-import { Point, TREE_HEIGHT, TREE_RING_RADII, TREE_WIDTH, asPercent, layoutSkillTree } from './skillTreeLayout';
+import { LEAF_STRETCH, Point, TREE_HEIGHT, TREE_RING_RADII, TREE_WIDTH, asPercent, layoutSkillTree } from './skillTreeLayout';
 
 interface SkillTreeProps {
   groups: SkillGroup[];
@@ -27,7 +27,7 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
         <div className="skill-tree__canvas" role="group" aria-label="Arbre de compétences">
           <svg className="skill-tree__lines" viewBox={`0 0 ${TREE_WIDTH} ${TREE_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
             {TREE_RING_RADII.map((radius) => (
-              <circle key={radius} className="skill-tree__ring" cx={root.x} cy={root.y} r={radius} />
+              <ellipse key={radius} className="skill-tree__ring" cx={root.x} cy={root.y} rx={radius * LEAF_STRETCH} ry={radius} />
             ))}
             {positioned.map((group) => (
               <g key={group.slug}>

@@ -431,13 +431,50 @@ const fictionalPortfolio: Portfolio = {
       ],
     },
     {
-      slug: 'developpement',
-      label: 'Développement',
+      slug: 'base-de-donnees',
+      label: 'Base de données',
       skills: [
-        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016.' },
-        { name: 'NestJS', level: 4, note: 'Des modules propres, des tests rapides.' },
-        { name: 'React', level: 4, note: 'Des interfaces sobres, des états simples.' },
         { name: 'PostgreSQL', level: 3, note: 'Des requêtes lisibles, des index sobres.' },
+        { name: 'SQL', level: 4, note: 'Des schémas clairs, des migrations sans surprise.' },
+        { name: 'Modélisation de données', level: 4, note: 'Le modèle suit le domaine, pas l’inverse.' },
+      ],
+    },
+    {
+      slug: 'front',
+      label: 'Front',
+      skills: [
+        { name: 'React', level: 4, note: 'Des interfaces sobres, des états simples.' },
+        { name: 'HTML et CSS', level: 4, note: 'Une mise en page propre, sans bibliothèque lourde.' },
+        { name: 'Accessibilité', level: 3, note: 'Clavier, contrastes et lecteurs d’écran dès la conception.' },
+      ],
+    },
+    {
+      slug: 'back',
+      label: 'Back',
+      skills: [
+        { name: 'NestJS', level: 4, note: 'Des modules propres, des tests rapides.' },
+        { name: 'Java', level: 3, note: 'Des services robustes, typés et testables.' },
+        { name: 'C#', level: 3, note: 'Appris à l’IN’TECH Sud, sur des projets clients.' },
+        { name: 'API REST', level: 4, note: 'Des contrats clairs entre le front et le back.' },
+      ],
+    },
+    {
+      slug: 'front-et-back',
+      label: 'Front et back',
+      skills: [
+        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016, du navigateur au serveur.' },
+        { name: 'JavaScript', level: 5, note: 'Le même langage des deux côtés de l’API.' },
+        { name: 'Node.js', level: 4, note: 'Le serveur en TypeScript, avec les mêmes types que le client.' },
+      ],
+    },
+    {
+      slug: 'devops',
+      label: 'DevOps',
+      skills: [
+        { name: 'Docker', level: 4, note: 'Des environnements identiques du poste à la production.' },
+        { name: 'Pipeline', level: 4, note: 'Build, tests et analyse enchaînés à chaque commit.' },
+        { name: 'CI/CD', level: 4, note: 'Livrer souvent, en petit, avec un retour rapide.' },
+        { name: 'Git', level: 5, note: 'Un historique lisible, des commits atomiques.' },
       ],
     },
     {

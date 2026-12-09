@@ -92,6 +92,20 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /NestJS/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('splits development into databases, front, back, both and devops', () => {
+    render(<App portfolio={portfolio} />);
+
+    showHash('competences/devops');
+
+    ['Base de données', 'Front', 'Back', 'Front et back', 'DevOps'].forEach((family) =>
+      expect(screen.getByRole('link', { name: `Famille ${family}` })).toBeInTheDocument(),
+    );
+    expect(screen.getByRole('link', { name: 'Famille DevOps' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('button', { name: /^Java, niveau/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Docker/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /CI\/CD/ })).toBeInTheDocument();
+  });
+
   it('changes page with the horizontal arrows and entry with the vertical ones', () => {
     render(<App portfolio={portfolio} />);
 

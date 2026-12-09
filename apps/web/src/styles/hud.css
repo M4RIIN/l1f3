@@ -744,3 +744,77 @@
     height: clamp(12px, 2.4vh, 22px);
   }
 }
+
+.article {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding-right: var(--space-3);
+  overflow-y: auto;
+  scrollbar-color: var(--crt-accent) transparent;
+  scrollbar-width: thin;
+}
+
+.article:focus-visible {
+  outline-offset: 2px;
+}
+
+.article__title {
+  font-size: clamp(1.125rem, 2.7vh, 1.75rem);
+  line-height: 1.25;
+  color: var(--crt-bright);
+}
+
+.article__lede {
+  color: var(--crt-accent);
+}
+
+.article__chapter {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: var(--rule) solid var(--crt-signal);
+}
+
+.article__chapter h4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crt-signal);
+}
+
+.article__chapter p {
+  max-width: 68ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.hud--journal .tags {
+  margin-top: 0;
+}
+
+@media (min-width: 960px) {
+  .hud--journal {
+    grid-template-columns: minmax(210px, 0.7fr) minmax(0, 0.8fr) minmax(0, 2.4fr);
+  }
+
+  .hud--journal .hud__visual {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .hud--journal {
+    grid-template-columns: minmax(210px, 0.8fr) minmax(0, 2.6fr);
+  }
+}
+
+@media (max-height: 700px) {
+  .hud--journal .tags {
+    display: flex;
+  }
+}

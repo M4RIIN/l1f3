@@ -22,19 +22,20 @@ interface BranchBrowserProps {
   entries: BrowserEntry[];
   activeSlug: string | undefined;
   withVisual?: boolean;
+  layout?: 'standard' | 'journal';
 }
 
 function progressLabel(index: number, total: number): string {
   return `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 }
 
-export function BranchBrowser({ id, title, entries, activeSlug, withVisual = true }: BranchBrowserProps) {
+export function BranchBrowser({ id, title, entries, activeSlug, withVisual = true, layout = 'standard' }: BranchBrowserProps) {
   const headingId = `${id}-titre`;
   const activeIndex = Math.max(0, entries.findIndex(({ slug }) => slug === activeSlug));
   const { slug, code, readouts = [], detail } = entries[activeIndex];
 
   return (
-    <section id={id} className="hud" aria-labelledby={headingId}>
+    <section id={id} className={`hud hud--${layout}`} aria-labelledby={headingId}>
       <nav className="hud-panel hud__list" aria-label={title}>
         <h2 id={headingId} className="hud-panel__caption">
           {title}

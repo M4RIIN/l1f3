@@ -10,7 +10,7 @@ import { usePageRoute } from './layout/usePageRoute';
 import { navigationEntries, resolveActiveSlug } from './navigation';
 import { buildPager } from './pagerModel';
 import { AboutSection } from './sections/AboutSection';
-import { BlogSection } from './sections/BlogSection';
+import { JournalSection } from './sections/JournalSection';
 import { ContactSection } from './sections/ContactSection';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
@@ -31,7 +31,7 @@ export function App({ portfolio }: AppProps) {
   const branchSlugsByTarget: Record<string, string[]> = {
     presentation: [],
     'a-propos': slugsOf(portfolio.experiences),
-    blog: slugsOf(portfolio.posts),
+    'journal-de-bord': slugsOf(portfolio.journal),
     projets: slugsOf(portfolio.projects),
     competences: slugsOf(portfolio.skillGroups),
     contact: [],
@@ -42,7 +42,7 @@ export function App({ portfolio }: AppProps) {
   const contents: Record<string, ReactNode> = {
     presentation: <HeroSection identity={portfolio.identity} />,
     'a-propos': <AboutSection experiences={portfolio.experiences} activeSlug={activeSlug} />,
-    blog: <BlogSection posts={portfolio.posts} activeSlug={activeSlug} />,
+    'journal-de-bord': <JournalSection entries={portfolio.journal} activeSlug={activeSlug} />,
     projets: <ProjectsSection projects={portfolio.projects} activeSlug={activeSlug} />,
     competences: <SkillsSection skillGroups={portfolio.skillGroups} activeSlug={activeSlug} />,
     contact: <ContactSection contact={portfolio.contact} />,

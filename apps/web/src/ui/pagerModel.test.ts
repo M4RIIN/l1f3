@@ -16,8 +16,8 @@ describe('buildPager', () => {
   it('links the neighbouring entries of the list', () => {
     const pager = buildPager(blogRoute, slugs, 'second');
 
-    expect(pager.listPreviousHref).toBe('#blog/premier');
-    expect(pager.listNextHref).toBe('#blog/troisieme');
+    expect(pager.listPreviousHref).toBe('#journal-de-bord/premier');
+    expect(pager.listNextHref).toBe('#journal-de-bord/troisieme');
   });
 
   it('has no list link beyond the first and last entries', () => {
@@ -46,7 +46,7 @@ describe('resolveActiveSlug', () => {
 
 describe('parseRoute', () => {
   it('reads the page and the entry from the hash', () => {
-    expect(parseRoute('blog/premier')).toEqual({ pageIndex: 2, subSlug: 'premier' });
+    expect(parseRoute('journal-de-bord/premier')).toEqual({ pageIndex: 2, subSlug: 'premier' });
   });
 
   it('rejects an unknown page', () => {

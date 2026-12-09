@@ -1,6 +1,6 @@
 # l1f3
 
-Blog et portfolio, en monorepo (npm workspaces).
+Journal de bord et portfolio, en monorepo (npm workspaces).
 
 - `apps/api` : API NestJS, architecture hexagonale (domaine, application, infrastructure). Endpoint de santé : `GET /api/health`.
 - `apps/web` : front React (Vite), même découpage en couches. Une page de présentation au style « Sepia Industrial Retro-Futurism ». Les données affichées sont fictives.

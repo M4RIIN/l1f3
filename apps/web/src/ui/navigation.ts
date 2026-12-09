@@ -12,7 +12,7 @@ export interface Route {
 export const navigationEntries: NavigationEntry[] = [
   { key: 'F1', label: 'Présentation', target: 'presentation' },
   { key: 'F2', label: 'À propos', target: 'a-propos' },
-  { key: 'F3', label: 'Blog', target: 'blog' },
+  { key: 'F3', label: 'Journal de bord', target: 'journal-de-bord' },
   { key: 'F4', label: 'Projets', target: 'projets' },
   { key: 'F5', label: 'Compétences', target: 'competences' },
   { key: 'F6', label: 'Contact', target: 'contact' },

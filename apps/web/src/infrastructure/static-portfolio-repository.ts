@@ -90,7 +90,54 @@ const fictionalPortfolio: Portfolio = {
       stack: ['PHP', 'JavaScript', 'MySQL'],
     },
   ],
-  posts: [
+  journal: [
+    {
+      slug: 'jour-1-naufrage',
+      date: 'JOUR 1',
+      topic: 'Survie',
+      title: 'Jour 1 : échoué sur un code qui se dégrade tout seul',
+      summary:
+        "Journal de survie d'un développeur qui découvre la conception, l'architecture et l'entropie logicielle. Ce que j'ai appris, noté à chaud.",
+      chapters: [
+        {
+          heading: 'Naufrage',
+          paragraphs: [
+            "Jour 1. Je suis échoué sur un dépôt que je n'ai pas écrit. Rien de dramatique en apparence : les tests passent, la production tient. Mais chaque fois que je touche une ligne, trois autres bougent. J'ai compris tout de suite que je n'avais pas un problème de code, j'avais un problème de forme.",
+            "Je note ici ce que j'ai appris, comme on tient un journal de survie : pour ne pas refaire les mêmes erreurs demain.",
+          ],
+        },
+        {
+          heading: 'Conception : décider avant de taper',
+          paragraphs: [
+            "Première leçon : concevoir, ce n'est pas dessiner de jolis schémas, c'est choisir ce qui aura le droit de changer ensemble. Un module qui change pour deux raisons différentes est un module mal découpé.",
+            "J'ai appris à me poser une seule question avant d'écrire une fonction : qui va me demander de la modifier ? Si la réponse contient deux personnes différentes, je coupe.",
+          ],
+        },
+        {
+          heading: 'Architecture : protéger le centre',
+          paragraphs: [
+            "Deuxième leçon : l'architecture, c'est le sens des dépendances. Le métier au centre, qui ne connaît ni la base de données, ni le framework, ni l'écran. Tout ce qui est instable (HTTP, SQL, interface) pointe vers lui, jamais l'inverse.",
+            "Le jour où j'ai changé de base de données sans toucher une règle métier, j'ai su que l'effort de départ valait la peine. Je ne l'ai pas encore vécu sur ce dépôt-ci. C'est précisément ce que je veux lui apprendre à faire.",
+          ],
+        },
+        {
+          heading: 'Entropie : le désordre est le défaut',
+          paragraphs: [
+            "Troisième leçon, la plus rude : un logiciel ne reste pas en l'état. Laissé à lui-même, il se désorganise. Chaque raccourci « temporaire », chaque exception ajoutée en urgence, chaque nom approximatif augmente le désordre, et le coût de la prochaine modification avec.",
+            "L'entropie n'est pas un accident, c'est la pente naturelle. Rester propre demande de l'énergie, et cette énergie doit être dépensée en continu, pas en grand nettoyage tous les deux ans.",
+          ],
+        },
+        {
+          heading: 'Ce que je garde pour demain',
+          paragraphs: [
+            "Laisser chaque fichier un peu plus propre que je ne l'ai trouvé. Écrire le test avant de réparer. Noter chaque décision d'architecture, avec ses options écartées.",
+            "Fin du jour 1. Le feu prend, le dépôt tient encore. Demain, je commence par les dépendances.",
+          ],
+        },
+      ],
+      tags: ['conception', 'architecture', 'entropie'],
+      readingMinutes: 6,
+    },
     {
       slug: 'frontiere-avant-domaine',
       date: '12 NOV 2026',
@@ -98,18 +145,22 @@ const fictionalPortfolio: Portfolio = {
       title: 'Pourquoi je dessine toujours la frontière avant le domaine',
       summary:
         "Une frontière nette se corrige en une soirée, un domaine mal découpé en un trimestre. Retour sur trois refontes où l'ordre a tout changé.",
-      insights: [
+      chapters: [
         {
           heading: 'Constat',
-          text: 'Les refontes qui échouent commencent presque toujours par le modèle de données, alors que les dépendances décident de tout le reste.',
+          paragraphs: [
+            'Les refontes qui échouent commencent presque toujours par le modèle de données, alors que les dépendances décident de tout le reste.',
+          ],
         },
         {
           heading: 'Méthode',
-          text: 'Je trace d’abord les ports : ce qui entre, ce qui sort. Le domaine se découvre ensuite, à l’abri, sans base ni framework.',
+          paragraphs: [
+            'Je trace d’abord les ports : ce qui entre, ce qui sort. Le domaine se découvre ensuite, à l’abri, sans base ni framework.',
+          ],
         },
         {
           heading: 'À retenir',
-          text: 'Une frontière nette se corrige en une soirée. Un domaine mal découpé coûte un trimestre.',
+          paragraphs: ['Une frontière nette se corrige en une soirée. Un domaine mal découpé coûte un trimestre.'],
         },
       ],
       tags: ['hexagonal', 'DDD'],
@@ -122,18 +173,20 @@ const fictionalPortfolio: Portfolio = {
       title: 'Des tests qui font peur, et pourquoi on les garde',
       summary:
         "Un bon test échoue bruyamment et dit pourquoi. Ma méthode pour écrire ceux que l'équipe n'ose plus supprimer.",
-      insights: [
+      chapters: [
         {
           heading: 'Constat',
-          text: 'Un test qui ne fait jamais peur finit désactivé. Celui qui échoue sans dire pourquoi finit supprimé.',
+          paragraphs: ['Un test qui ne fait jamais peur finit désactivé. Celui qui échoue sans dire pourquoi finit supprimé.'],
         },
         {
           heading: 'Méthode',
-          text: 'Un comportement par test, un nom qui se lit comme une phrase, aucun double de ce que l’on possède. On écrit l’échec d’abord.',
+          paragraphs: [
+            'Un comportement par test, un nom qui se lit comme une phrase, aucun double de ce que l’on possède. On écrit l’échec d’abord.',
+          ],
         },
         {
           heading: 'À retenir',
-          text: 'Un bon test échoue bruyamment, et son message suffit à localiser la faute.',
+          paragraphs: ['Un bon test échoue bruyamment, et son message suffit à localiser la faute.'],
         },
       ],
       tags: ['TDD', 'Vitest'],
@@ -146,18 +199,22 @@ const fictionalPortfolio: Portfolio = {
       title: 'Noter les décisions : le journal qui évite les débats en boucle',
       summary:
         "Comment une page par décision d'architecture a remplacé trois réunions mensuelles, et ce qu'il faut y écrire.",
-      insights: [
+      chapters: [
         {
           heading: 'Constat',
-          text: 'Trois réunions mensuelles revenaient sur les mêmes choix, faute de trace écrite de ce qui avait été décidé, et pourquoi.',
+          paragraphs: [
+            'Trois réunions mensuelles revenaient sur les mêmes choix, faute de trace écrite de ce qui avait été décidé, et pourquoi.',
+          ],
         },
         {
           heading: 'Méthode',
-          text: 'Une page par décision : contexte, options écartées, choix, conséquences. Dix lignes, datées, rangées dans le dépôt.',
+          paragraphs: [
+            'Une page par décision : contexte, options écartées, choix, conséquences. Dix lignes, datées, rangées dans le dépôt.',
+          ],
         },
         {
           heading: 'À retenir',
-          text: 'On débat une fois ; ensuite, on relit.',
+          paragraphs: ['On débat une fois ; ensuite, on relit.'],
         },
       ],
       tags: ['ADR', 'équipe'],

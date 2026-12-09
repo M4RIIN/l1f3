@@ -452,11 +452,11 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'front-et-back',
       label: 'Front et back',
-      relatedTo: ['front', 'back'],
+      hubless: true,
       skills: [
-        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016, du navigateur au serveur.' },
-        { name: 'JavaScript', level: 5, note: 'Le même langage des deux côtés de l’API.', relatedTo: ['React'] },
-        { name: 'Node.js', level: 4, note: 'Le serveur en TypeScript, avec les mêmes types que le client.', relatedTo: ['JavaScript'] },
+        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016, du navigateur au serveur.', relatedTo: ['React', 'Angular', 'NestJS', 'Node.js'] },
+        { name: 'JavaScript', level: 5, note: 'Le même langage des deux côtés de l’API.', relatedTo: ['React', 'Angular', 'TypeScript', 'Node.js'] },
+        { name: 'Node.js', level: 4, note: 'Le serveur en TypeScript, avec les mêmes types que le client.', relatedTo: ['JavaScript', 'NestJS'] },
       ],
     },
     {

@@ -23,7 +23,7 @@ export interface PositionedSkill extends Point {
 export interface PositionedGroup extends Point {
   slug: string;
   label: string;
-  relatedTo: string[];
+  hubless: boolean;
   skills: PositionedSkill[];
 }
 
@@ -35,12 +35,6 @@ export interface SkillTreeLayout {
 export interface SkillLink {
   from: Skill;
   to: Skill;
-  fromPoint: Point;
-  toPoint: Point;
-}
-
-export interface FamilyLink {
-  key: string;
   fromPoint: Point;
   toPoint: Point;
 }
@@ -61,10 +55,10 @@ function positionSkills(skills: Skill[], x: number, lift: number): PositionedSki
 export function layoutSkillTree(groups: SkillGroup[]): SkillTreeLayout {
   return {
     root: ROOT,
-    groups: groups.map(({ slug, label, relatedTo = [], skills }, index) => {
+    groups: groups.map(({ slug, label, hubless = false, skills }, index) => {
       const x = columnX(index, groups.length);
       const lift = columnLift(index);
-      return { slug, label, relatedTo, x, y: FAMILY_ROW_Y - lift, skills: positionSkills(skills, x, lift) };
+      return { slug, label, hubless, x, y: FAMILY_ROW_Y - lift, skills: positionSkills(skills, x, lift) };
     }),
   };
 }
@@ -76,16 +70,6 @@ export function relatedSkillLinks(groups: PositionedGroup[]): SkillLink[] {
     (skill.relatedTo ?? []).flatMap((relatedName) => {
       const related = byName.get(relatedName);
       return related ? [{ from: skill, to: related.skill, fromPoint: { x, y }, toPoint: { x: related.x, y: related.y } }] : [];
-    }),
-  );
-}
-
-export function relatedFamilyLinks(groups: PositionedGroup[]): FamilyLink[] {
-  const bySlug = new Map(groups.map((group) => [group.slug, group]));
-  return groups.flatMap((group) =>
-    group.relatedTo.flatMap((slug) => {
-      const related = bySlug.get(slug);
-      return related ? [{ key: `${group.slug}>${slug}`, fromPoint: group, toPoint: related }] : [];
     }),
   );
 }

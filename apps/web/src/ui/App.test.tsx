@@ -97,10 +97,12 @@ describe('App', () => {
 
     showHash('competences/devops');
 
-    ['Base de données', 'Front', 'Back', 'Front et back', 'DevOps'].forEach((family) =>
+    ['Base de données', 'Front', 'Back', 'DevOps'].forEach((family) =>
       expect(screen.getByRole('link', { name: `Famille ${family}` })).toBeInTheDocument(),
     );
     expect(screen.getByRole('link', { name: 'Famille DevOps' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.queryByRole('link', { name: 'Famille Front et back' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /TypeScript/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Java, niveau/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Docker/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /CI\/CD/ })).toBeInTheDocument();

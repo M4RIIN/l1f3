@@ -4,90 +4,72 @@ import { Portfolio } from '../domain/portfolio';
 const fictionalPortfolio: Portfolio = {
   identity: {
     handle: 'L1F3',
-    firstName: 'Marin',
+    firstName: 'Nicolas',
     role: 'Architecte logiciel',
-    tagline: 'Je dessine des logiciels comme on dessinait l’an 2000 en 1965 : en grand, à la règle, avec un optimisme têtu.',
+    tagline: 'Je dessine des logiciels par frontières nettes : architecture hexagonale, domaine d’abord, plugins ensuite.',
     introduction:
-      "Quatorze ans à démonter des systèmes qui devaient « tenir cinq ans » et tenaient dix. J'aime les frontières nettes, les tests qui font peur et les noms de variables que l'on comprend à minuit. Ce site range mon parcours, mes notes et mes projets.",
+      "Développeur et architecte logiciel à Toulouse, chez Keleo. J'aime apprendre, partager et construire des systèmes modulaires, du frontend au backend. Ce site range mon parcours, mes notes et mes projets.",
     biography: [
-      'Architecte logiciel depuis quatorze ans, je travaille là où un système a grandi plus vite que ses équipes : plateformes logistiques, moteurs de tarification, outils internes.',
-      'Je dessine d’abord les frontières, j’écris les tests qui font peur, puis je laisse le domaine émerger. Je préfère les petites équipes, les décisions écrites et les noms qui se comprennent à minuit.',
+      'Développeur et architecte logiciel à Toulouse, chez Keleo, le sens du numérique. Je travaille du frontend au backend, avec un goût marqué pour l’architecture hexagonale et le Domain-Driven Design.',
+      'Formé à l’IN’TECH Sud (2018–2023) après un DUT Génie électrique et informatique industrielle, certifié Cisco DevNet Associate. De nature sociable, j’aime apprendre et développer au maximum mes connaissances.',
     ],
     facts: [
-      { value: '14 ans', label: 'à dessiner des systèmes' },
-      { value: '27', label: 'systèmes livrés en production' },
-      { value: '3', label: 'équipes montées de zéro' },
+      { value: 'Toulouse', label: 'et périphérie' },
+      { value: 'Keleo', label: 'le sens du numérique' },
+      { value: 'DevNet', label: 'Associate, Cisco, 2023' },
     ],
   },
   experiences: [
     {
-      slug: 'atelier-halcyon',
-      period: '2023 — aujourd’hui',
-      organisation: 'Atelier Halcyon',
-      title: 'Architecte principal',
+      slug: 'keleo',
+      period: 'Aujourd’hui',
+      organisation: 'Keleo — Le sens du numérique',
+      title: 'Architecte logiciel et développeur',
       summary:
-        "Refonte d'une plateforme de logistique en domaines autonomes. Réduction de moitié du délai entre une idée et sa mise en production.",
+        'Conception et développement de produits web du frontend au backend, avec une architecture hexagonale et du Domain-Driven Design.',
       insights: [
         {
           heading: 'Contexte',
-          text: 'Une plateforme logistique monolithique, trente équipes qui se marchent dessus et des livraisons mensuelles redoutées.',
+          text: 'Une société de services du numérique à Toulouse, des produits web sur mesure pour des clients variés.',
         },
         {
           heading: 'Missions',
-          text: "Découpage en domaines autonomes, contrats d'événements entre équipes, comité d'architecture hebdomadaire de quarante minutes, pas une de plus.",
-        },
-        {
-          heading: 'Résultat',
-          text: 'Délai entre une idée et la production divisé par deux, et un incident majeur au lieu de sept sur l’année suivante.',
+          text: 'Conception d’architecture, développement frontend et backend, systèmes modulaires à base de plugins.',
         },
       ],
-      stack: ['DDD', 'NestJS', 'PostgreSQL', 'Kafka'],
+      stack: ['TypeScript', 'DDD', 'Architecture hexagonale'],
     },
     {
-      slug: 'compagnie-meridian',
+      slug: 'intech-sud',
       period: '2018 — 2023',
-      organisation: 'Compagnie Meridian',
-      title: 'Ingénieur logiciel senior',
-      summary:
-        "Conception d'un moteur de tarification événementiel, de la modélisation du domaine jusqu'à l'exploitation.",
+      organisation: 'IN’TECH Sud (groupe AEN)',
+      title: 'Formation en informatique',
+      summary: 'Cursus en informatique mené en parallèle de projets web réels pour des clients, en équipe.',
       insights: [
         {
-          heading: 'Contexte',
-          text: 'Des tarifs événementiels calculés dans des tableurs, impossibles à rejouer ni à expliquer à un client mécontent.',
+          heading: 'Projets',
+          text: 'UPSA Calendar, Check Eat et Really Würth, réalisés en équipe pendant la formation.',
         },
         {
-          heading: 'Missions',
-          text: 'Modélisation du domaine avec les équipes métier, moteur de règles composables, journal d’événements rejouable à toute date.',
-        },
-        {
-          heading: 'Résultat',
-          text: 'Chaque prix devient auditable ; les litiges de facturation se règlent en quelques minutes au lieu de plusieurs jours.',
+          heading: 'Certification',
+          text: 'Cisco DevNet Associate, obtenue en janvier 2023.',
         },
       ],
-      stack: ['TypeScript', 'Event sourcing', 'PostgreSQL'],
+      stack: ['C#', 'Web', 'Cisco DevNet'],
     },
     {
-      slug: 'studio-ferrite',
-      period: '2013 — 2018',
-      organisation: 'Studio Ferrite',
-      title: 'Développeur full-stack',
-      summary:
-        "Premiers produits web de bout en bout, de l'atelier de cadrage à la maintenance. Goût durable pour les petites équipes.",
+      slug: 'iut-geii-toulouse',
+      period: '2016 — 2018',
+      organisation: 'IUT GEII Toulouse',
+      title: 'DUT Génie électrique et informatique industrielle',
+      summary: 'Diplôme universitaire de technologie obtenu en juillet 2018, base technique avant la spécialisation logicielle.',
       insights: [
         {
-          heading: 'Contexte',
-          text: 'Un studio de six personnes, des clients qui découvrent le web et des produits à livrer, du cadrage à la maintenance.',
-        },
-        {
-          heading: 'Missions',
-          text: 'Cadrage, conception, développement full-stack, déploiement puis support. Premiers tests automatisés, écrits avant l’heure.',
-        },
-        {
-          heading: 'Résultat',
-          text: 'Vingt-deux produits livrés, et un goût pour les petites équipes et les responsabilités partagées qui ne m’a plus quitté.',
+          heading: 'Apport',
+          text: 'Une culture électronique et informatique industrielle, qui nourrit l’attention portée aux systèmes concrets.',
         },
       ],
-      stack: ['PHP', 'JavaScript', 'MySQL'],
+      stack: ['Électronique', 'Informatique industrielle'],
     },
   ],
   journal: [
@@ -227,73 +209,80 @@ const fictionalPortfolio: Portfolio = {
   ],
   projects: [
     {
-      slug: 'vigie',
-      code: 'LOG_001',
-      year: '2025',
-      title: 'Vigie, tour de contrôle logistique',
+      slug: 'kube',
+      code: 'PRJ_001',
+      year: '—',
+      title: 'Kube, plateforme multi-plugins',
       summary:
-        'Suivi de flotte en temps réel pour quarante entrepôts, bâti sur une architecture hexagonale et des événements de domaine.',
+        "Plateforme extensible par plugins, bâtie sur une architecture hexagonale et du Domain-Driven Design.",
       insights: [
         {
-          heading: 'Contexte',
-          text: 'Quarante entrepôts, des flottes suivies sur des écrans différents et aucune vue commune pour réagir à un retard.',
-        },
-        {
           heading: 'Architecture',
-          text: 'Cœur hexagonal en NestJS, événements de domaine publiés depuis PostgreSQL, interface React alimentée en temps réel.',
+          text: "Un cœur de domaine isolé par ports et adaptateurs ; chaque fonctionnalité s’ajoute sous forme de plugin sans toucher au noyau.",
         },
         {
-          heading: 'Résultat',
-          text: 'Un écran unique pour toute la flotte ; les retards sont repérés avant que le client n’appelle.',
+          heading: 'Principes',
+          text: "Architecture hexagonale, Domain-Driven Design et système multi-plugins pour faire évoluer le produit par extension.",
         },
       ],
-      stack: ['NestJS', 'PostgreSQL', 'React'],
+      stack: ['Architecture hexagonale', 'DDD', 'Plugins'],
     },
     {
-      slug: 'cadran',
-      code: 'LOG_002',
-      year: '2023',
-      title: 'Cadran, moteur de tarification',
+      slug: 'really-wurth',
+      code: 'PRJ_002',
+      year: '2020',
+      title: 'Really Würth',
       summary:
-        'Calcul de prix par règles composables, rejouable à n’importe quelle date pour auditer chaque décision.',
+        "Plateforme web pour Würth France : les prescripteurs attribuent des badges OpenBadge aux élèves pour reconnaître leurs compétences comportementales.",
       insights: [
         {
           heading: 'Contexte',
-          text: 'Les règles de prix changeaient chaque saison, sans historique : impossible de justifier un tarif passé.',
+          text: "Valoriser les compétences comportementales des élèves par des badges numériques vérifiables.",
         },
         {
-          heading: 'Architecture',
-          text: 'Règles composables en TypeScript, journal d’événements en ajout seul, relecture à n’importe quelle date.',
-        },
-        {
-          heading: 'Résultat',
-          text: 'Chaque décision de prix est rejouée à l’identique ; un audit se fait en quelques minutes.',
+          heading: 'Réalisation',
+          text: "Plateforme web de remise de badges OpenBadge, conçue en équipe depuis janvier 2020.",
         },
       ],
-      stack: ['TypeScript', 'Event sourcing'],
+      stack: ['OpenBadge', 'Web'],
     },
     {
-      slug: 'almanach',
-      code: 'LOG_003',
-      year: '2021',
-      title: 'Almanach, base de connaissances',
+      slug: 'check-eat',
+      code: 'PRJ_003',
+      year: '2020',
+      title: 'Check Eat',
       summary:
-        "Outil interne d'archivage des décisions d'architecture, relu et indexé par les équipes chaque semaine.",
+        "Outils numériques de formation et de conformité sanitaire pour RestoProConsult, organisme de formation et de conseil culinaire.",
       insights: [
         {
           heading: 'Contexte',
-          text: 'Les décisions d’architecture vivaient dans des mails et des mémoires, et se perdaient à chaque départ.',
+          text: "Former des professionnels de la restauration et suivre la conformité aux règles d’hygiène alimentaire.",
         },
         {
-          heading: 'Architecture',
-          text: 'Pages Markdown versionnées avec le code, index de recherche plein texte reconstruit à chaque fusion.',
-        },
-        {
-          heading: 'Résultat',
-          text: 'Relu chaque semaine par les équipes ; les mêmes débats ne reviennent plus.',
+          heading: 'Réalisation',
+          text: "Outils numériques de formation et de conformité, conçus en équipe de février à juillet 2020.",
         },
       ],
-      stack: ['Markdown', 'Recherche plein texte'],
+      stack: ['Web', 'Formation'],
+    },
+    {
+      slug: 'upsa-calendar',
+      code: 'PRJ_004',
+      year: '2019',
+      title: 'UPSA Calendar',
+      summary:
+        "Application C# pour le groupe UPSA qui planifie automatiquement les réunions à partir des calendriers des participants.",
+      insights: [
+        {
+          heading: 'Contexte',
+          text: "Trouver un créneau commun à plusieurs participants sans échanges de mails.",
+        },
+        {
+          heading: 'Réalisation',
+          text: "Application C# qui propose des créneaux d’après les calendriers récupérés via le portail Microsoft Azure, développée en équipe de février à juillet 2019.",
+        },
+      ],
+      stack: ['C#', 'Microsoft Azure'],
     },
   ],
   skillGroups: [
@@ -330,7 +319,7 @@ const fictionalPortfolio: Portfolio = {
     email: 'bonjour@l1f3.example',
     availability: 'Ouvert aux missions de conseil à partir du printemps prochain.',
     responseTime: 'Réponse sous 48 heures ouvrées',
-    location: 'Paris · missions à distance acceptées',
+    location: 'Toulouse et périphérie · missions à distance acceptées',
     topics: ['Audit d’architecture', 'Refonte en domaines autonomes', 'Formation et mentorat d’équipe'],
   },
 };

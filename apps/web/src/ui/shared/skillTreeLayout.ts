@@ -66,6 +66,24 @@ export function layoutSkillTree(groups: SkillGroup[]): SkillTreeLayout {
   };
 }
 
+export interface SkillLink {
+  from: Skill;
+  to: Skill;
+  fromPoint: Point;
+  toPoint: Point;
+}
+
+export function relatedSkillLinks(groups: PositionedGroup[]): SkillLink[] {
+  const positioned = groups.flatMap(({ skills }) => skills);
+  const byName = new Map(positioned.map((entry) => [entry.skill.name, entry]));
+  return positioned.flatMap(({ skill, x, y }) =>
+    (skill.relatedTo ?? []).flatMap((relatedName) => {
+      const related = byName.get(relatedName);
+      return related ? [{ from: skill, to: related.skill, fromPoint: { x, y }, toPoint: { x: related.x, y: related.y } }] : [];
+    }),
+  );
+}
+
 export function asPercent(point: Point): { left: string; top: string } {
   return { left: `${(point.x / TREE_WIDTH) * 100}%`, top: `${(point.y / TREE_HEIGHT) * 100}%` };
 }

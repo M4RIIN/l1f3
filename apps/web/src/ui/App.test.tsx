@@ -106,6 +106,16 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /CI\/CD/ })).toBeInTheDocument();
   });
 
+  it('links a skill to the related skills of other families', () => {
+    const { container } = render(<App portfolio={portfolio} />);
+    showHash('competences/back');
+
+    fireEvent.click(screen.getByRole('button', { name: /NestJS/ }));
+
+    expect(screen.getByText(/Lié à : .*TypeScript.*API REST/)).toBeInTheDocument();
+    expect(container.querySelectorAll('.skill-tree__relation[data-highlighted="true"]').length).toBeGreaterThan(0);
+  });
+
   it('changes page with the horizontal arrows and entry with the vertical ones', () => {
     render(<App portfolio={portfolio} />);
 

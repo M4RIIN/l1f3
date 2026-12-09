@@ -61,6 +61,7 @@ export interface Skill {
   name: string;
   level: number;
   note: string;
+  relatedTo?: string[];
 }
 
 export interface SkillGroup {

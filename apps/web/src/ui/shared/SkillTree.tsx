@@ -2,12 +2,16 @@ import { CSSProperties, useState } from 'react';
 import { Skill, SkillGroup } from '../../domain/portfolio';
 import { branchHash } from '../navigation';
 import { SkillMeter } from './SkillMeter';
-import { LEAF_STRETCH, Point, TREE_HEIGHT, TREE_RING_RADII, TREE_WIDTH, asPercent, layoutSkillTree } from './skillTreeLayout';
+import { LEAF_STRETCH, Point, SkillLink, TREE_HEIGHT, TREE_RING_RADII, TREE_WIDTH, asPercent, layoutSkillTree, relatedSkillLinks } from './skillTreeLayout';
 
 interface SkillTreeProps {
   groups: SkillGroup[];
   activeSlug: string | undefined;
   sectionId: string;
+}
+
+function RelationLine({ link, highlighted }: { link: SkillLink; highlighted: boolean }) {
+  return <line className="skill-tree__relation" x1={link.fromPoint.x} y1={link.fromPoint.y} x2={link.toPoint.x} y2={link.toPoint.y} data-highlighted={highlighted} />;
 }
 
 function Branch({ from, to, active }: { from: Point; to: Point; active: boolean }) {
@@ -18,6 +22,7 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
   const { root, groups: positioned } = layoutSkillTree(groups);
   const activeGroup = positioned.find(({ slug }) => slug === activeSlug) ?? positioned[0];
   const [selectedName, setSelectedName] = useState(activeGroup.skills[0].skill.name);
+  const links = relatedSkillLinks(positioned);
   const selected = positioned.flatMap(({ skills }) => skills).find(({ skill }) => skill.name === selectedName)!.skill;
 
   return (
@@ -28,6 +33,13 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
           <svg className="skill-tree__lines" viewBox={`0 0 ${TREE_WIDTH} ${TREE_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
             {TREE_RING_RADII.map((radius) => (
               <ellipse key={radius} className="skill-tree__ring" cx={root.x} cy={root.y} rx={radius * LEAF_STRETCH} ry={radius} />
+            ))}
+            {links.map((link) => (
+              <RelationLine
+                key={`${link.from.name}>${link.to.name}`}
+                link={link}
+                highlighted={link.from.name === selected.name || link.to.name === selected.name}
+              />
             ))}
             {positioned.map((group) => (
               <g key={group.slug}>
@@ -67,7 +79,7 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
             </div>
           ))}
         </div>
-        <SkillReadout skill={selected} />
+        <SkillReadout skill={selected} relatedNames={relatedNames(links, selected)} />
       </div>
     </>
   );
@@ -100,11 +112,17 @@ function SkillNode({ skill, position, selected, onSelect }: SkillNodeProps) {
   );
 }
 
-function SkillReadout({ skill }: { skill: Skill }) {
+function relatedNames(links: SkillLink[], skill: Skill): string[] {
+  const names = links.flatMap(({ from, to }) => (from.name === skill.name ? [to.name] : to.name === skill.name ? [from.name] : []));
+  return [...new Set(names)];
+}
+
+function SkillReadout({ skill, relatedNames }: { skill: Skill; relatedNames: string[] }) {
   return (
     <div className="skill-tree__readout" aria-live="polite">
       <p className="skill-tree__readout-name">{skill.name}</p>
       <p className="skill-tree__readout-note">{skill.note}</p>
+      {relatedNames.length > 0 && <p className="skill-tree__readout-related">Lié à : {relatedNames.join(', ')}</p>}
       <SkillMeter level={skill.level} />
     </div>
   );

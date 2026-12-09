@@ -43,6 +43,19 @@
   animation: tree-branch-draw 700ms ease-out both;
 }
 
+.skill-tree__lines line.skill-tree__relation {
+  stroke: rgb(196 167 121 / 0.25);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: none;
+}
+
+.skill-tree__lines line.skill-tree__relation[data-highlighted='true'] {
+  stroke: var(--crt-signal);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px rgb(217 142 74 / 0.8));
+}
+
 .skill-tree__lines line[data-active='true'] {
   stroke: var(--crt-bright);
   filter: drop-shadow(0 0 3px rgb(232 197 138 / 0.7));
@@ -191,8 +204,15 @@
   color: var(--muted);
 }
 
+.skill-tree__readout-related {
+  grid-row: 3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--crt-text);
+}
+
 .skill-tree__readout .meter {
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
   grid-column: 2;
 }
 

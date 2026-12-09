@@ -1,6 +1,7 @@
 import { Project } from '../../domain/portfolio';
 import { BranchBrowser } from '../shared/BranchBrowser';
-import { DetailBody } from '../shared/DetailBody';
+import { ArticleBody } from '../shared/ArticleBody';
+import { ProjectLogo } from '../shared/ProjectLogo';
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -8,7 +9,7 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ projects, activeSlug }: ProjectsSectionProps) {
-  const entries = projects.map(({ slug, code, year, title, summary, insights, stack }) => ({
+  const entries = projects.map(({ slug, code, year, title, summary, chapters, stack }) => ({
     slug,
     code,
     label: title,
@@ -18,7 +19,8 @@ export function ProjectsSection({ projects, activeSlug }: ProjectsSectionProps) 
       { label: 'Année', value: year },
       { label: 'Technologies', value: stack.join(' · ') },
     ],
-    detail: <DetailBody caption={`Projet ${code}`} title={title} lede={summary} insights={insights} tags={stack} />,
+    visual: <ProjectLogo slug={slug} />,
+    detail: <ArticleBody caption={`Projet ${code}`} title={title} lede={summary} chapters={chapters} tags={stack} />,
   }));
 
   return <BranchBrowser id="projets" title="Projets" entries={entries} activeSlug={activeSlug} />;

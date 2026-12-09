@@ -51,7 +51,7 @@ export interface Project {
   year: string;
   title: string;
   summary: string;
-  insights: Insight[];
+  chapters: Chapter[];
   stack: string[];
 }
 

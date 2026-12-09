@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { branchHash } from '../navigation';
 import { WireStack } from './WireStack';
 
@@ -13,6 +13,7 @@ export interface BrowserEntry {
   label: string;
   note?: string;
   readouts?: Readout[];
+  visual?: ReactNode;
   detail: ReactNode;
 }
 
@@ -32,7 +33,12 @@ function progressLabel(index: number, total: number): string {
 export function BranchBrowser({ id, title, entries, activeSlug, withVisual = true, layout = 'standard' }: BranchBrowserProps) {
   const headingId = `${id}-titre`;
   const activeIndex = Math.max(0, entries.findIndex(({ slug }) => slug === activeSlug));
-  const { slug, code, readouts = [], detail } = entries[activeIndex];
+  const listRef = useRef<HTMLUListElement>(null);
+  const { slug, code, readouts = [], visual = <WireStack />, detail } = entries[activeIndex];
+
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-current]')?.scrollIntoView?.({ block: 'nearest' });
+  }, [slug]);
 
   return (
     <section id={id} className={`hud hud--${layout}`} aria-labelledby={headingId}>
@@ -40,7 +46,7 @@ export function BranchBrowser({ id, title, entries, activeSlug, withVisual = tru
         <h2 id={headingId} className="hud-panel__caption">
           {title}
         </h2>
-        <ul>
+        <ul ref={listRef}>
           {entries.map((entry, index) => (
             <li key={entry.slug}>
               <a
@@ -69,7 +75,7 @@ export function BranchBrowser({ id, title, entries, activeSlug, withVisual = tru
         <div key={`visual-${slug}`} className="hud-panel hud__visual">
           <p className="hud-panel__caption">{code}</p>
           <div className="hud__object">
-            <WireStack />
+            {visual}
           </div>
           <dl className="readouts">
             {readouts.map(({ label, value }) => (

@@ -2,15 +2,17 @@ import { Skill, SkillGroup } from '../../domain/portfolio';
 
 export const TREE_WIDTH = 1000;
 export const TREE_HEIGHT = 520;
-export const TREE_RING_RADII = [130, 250, 350];
+export const TREE_RING_RADII = [130, 290, 430];
 
 const ROOT = { x: 500, y: 480 };
-const FAMILY_RADIUS = 130;
-const FIRST_FAMILY_ANGLE = 155;
-const LAST_FAMILY_ANGLE = 25;
-const LEAF_SPREAD_DEGREES = 17;
-const LEAF_BASE_RADIUS = 200;
-const LEAF_RADIUS_PER_LEVEL = 30;
+const FAMILY_STRETCH = 1.8;
+export const LEAF_STRETCH = 1.3;
+const NEAR_FAMILY_RADIUS = 100;
+const FAR_FAMILY_RADIUS = 165;
+const FIRST_FAMILY_ANGLE = 150;
+const LAST_FAMILY_ANGLE = 30;
+const FIRST_LEAF_RADIUS = 290;
+const LEAF_RADIUS_STEP = 48;
 
 export interface Point {
   x: number;
@@ -32,9 +34,9 @@ export interface SkillTreeLayout {
   groups: PositionedGroup[];
 }
 
-function pointOnArc(radius: number, angleDegrees: number): Point {
+function pointOnArc(radius: number, angleDegrees: number, stretch: number): Point {
   const angle = (angleDegrees * Math.PI) / 180;
-  return { x: ROOT.x + radius * Math.cos(angle), y: ROOT.y - radius * Math.sin(angle) };
+  return { x: ROOT.x + radius * stretch * Math.cos(angle), y: ROOT.y - radius * Math.sin(angle) };
 }
 
 function familyAngle(index: number, count: number): number {
@@ -43,11 +45,14 @@ function familyAngle(index: number, count: number): number {
   return FIRST_FAMILY_ANGLE - index * step;
 }
 
+function familyRadius(index: number): number {
+  return index % 2 === 0 ? NEAR_FAMILY_RADIUS : FAR_FAMILY_RADIUS;
+}
+
 function positionSkills(skills: Skill[], angle: number): PositionedSkill[] {
-  const middle = (skills.length - 1) / 2;
   return skills.map((skill, index) => ({
     skill,
-    ...pointOnArc(LEAF_BASE_RADIUS + skill.level * LEAF_RADIUS_PER_LEVEL, angle + (index - middle) * LEAF_SPREAD_DEGREES),
+    ...pointOnArc(FIRST_LEAF_RADIUS + index * LEAF_RADIUS_STEP, angle, LEAF_STRETCH),
   }));
 }
 
@@ -56,7 +61,7 @@ export function layoutSkillTree(groups: SkillGroup[]): SkillTreeLayout {
     root: ROOT,
     groups: groups.map(({ slug, label, skills }, index) => {
       const angle = familyAngle(index, groups.length);
-      return { slug, label, ...pointOnArc(FAMILY_RADIUS, angle), skills: positionSkills(skills, angle) };
+      return { slug, label, ...pointOnArc(familyRadius(index), angle, FAMILY_STRETCH), skills: positionSkills(skills, angle) };
     }),
   };
 }

@@ -444,6 +444,7 @@ const fictionalPortfolio: Portfolio = {
       label: 'Front',
       skills: [
         { name: 'React', level: 4, note: 'Des interfaces sobres, des états simples.', relatedTo: ['TypeScript', 'HTML et CSS'] },
+        { name: 'Angular', level: 3, note: 'Des composants typés, une structure imposée qui rassure.', relatedTo: ['TypeScript', 'React'] },
         { name: 'HTML et CSS', level: 4, note: 'Une mise en page propre, sans bibliothèque lourde.' },
         { name: 'Accessibilité', level: 3, note: 'Clavier, contrastes et lecteurs d’écran dès la conception.', relatedTo: ['HTML et CSS'] },
       ],
@@ -464,6 +465,7 @@ const fictionalPortfolio: Portfolio = {
       skills: [
         { name: 'NestJS', level: 4, note: 'Des modules propres, des tests rapides.', relatedTo: ['TypeScript', 'Node.js', 'API REST', 'Architecture hexagonale'] },
         { name: 'Java', level: 3, note: 'Des services robustes, typés et testables.', relatedTo: ['API REST'] },
+        { name: 'Spring', level: 3, note: 'Injection de dépendances et services testables sur la JVM.', relatedTo: ['Java', 'API REST'] },
         { name: 'C#', level: 3, note: 'Appris à l’IN’TECH Sud, sur des projets clients.', relatedTo: ['API REST'] },
         { name: 'API REST', level: 4, note: 'Des contrats clairs entre le front et le back.' },
       ],

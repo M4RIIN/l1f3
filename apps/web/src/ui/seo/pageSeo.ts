@@ -93,7 +93,7 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
     'Parcours de Nicolas Marin, architecte logiciel et développeur frontend et backend : missions, contexte, résultats et stack technique.',
   'journal-de-bord':
     "Journal de bord d'un architecte logiciel et développeur : conception, architecture, tests, frontend et backend, notés à chaud.",
-  projets: 'Projets d’architecture logicielle et de développement frontend et backend menés par Nicolas Marin : Kube, Really Würth, Check Eat, UPSA Calendar.',
+  projets: 'Projets d’architecture logicielle et de développement frontend et backend menés par Nicolas Marin : Kube, EPICC, DoubleM, Project Orcon.',
   competences:
     'Compétences en architecture logicielle, développement frontend (React, TypeScript), backend (NestJS, PostgreSQL) et pratiques d’ingénierie.',
   contact: 'Contacter Nicolas Marin, architecte logiciel : architecture hexagonale, DDD, développement frontend et backend à Toulouse.',

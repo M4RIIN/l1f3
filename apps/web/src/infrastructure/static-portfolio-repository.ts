@@ -211,21 +211,82 @@ const fictionalPortfolio: Portfolio = {
     {
       slug: 'kube',
       code: 'PRJ_001',
-      year: '—',
-      title: 'Kube, plateforme multi-plugins',
+      year: '2026',
+      title: 'Kube, intranet modulaire à plugins',
       summary:
-        "Plateforme extensible par plugins, bâtie sur une architecture hexagonale et du Domain-Driven Design.",
+        "Intranet d’équipe extensible : discussions, messagerie en temps réel et plugins React installables à chaud, sur une architecture hexagonale et du DDD.",
       insights: [
         {
-          heading: 'Architecture',
-          text: "Un cœur de domaine isolé par ports et adaptateurs ; chaque fonctionnalité s’ajoute sous forme de plugin sans toucher au noyau.",
+          heading: 'Contexte',
+          text: "Un intranet interne qui doit grandir par fonctionnalités indépendantes : comptes, discussions d’équipe, suivi des merge requests et pipelines GitLab, messagerie privée.",
         },
         {
-          heading: 'Principes',
-          text: "Architecture hexagonale, Domain-Driven Design et système multi-plugins pour faire évoluer le produit par extension.",
+          heading: 'Système multi-plugins',
+          text: "Un plugin est un bundle ES avec son manifeste, publié sur le registre de packages GitLab. Un administrateur l’enregistre, le hub le télécharge, le sert et le charge à l’exécution : ajout, mise à jour ou retrait sans redéploiement. Kanban, Musique et Periscopik en sont les premiers plugins.",
+        },
+        {
+          heading: 'Architecture',
+          text: "Backend NestJS en architecture hexagonale et Domain-Driven Design, frontend React, PostgreSQL. Le contrat et le SDK des plugins vivent dans Kube Connect, un projet indépendant du hub.",
         },
       ],
-      stack: ['Architecture hexagonale', 'DDD', 'Plugins'],
+      stack: ['NestJS', 'React', 'PostgreSQL', 'Architecture hexagonale', 'DDD', 'Plugins'],
+    },
+    {
+      slug: 'epicc',
+      code: 'PRJ_002',
+      year: '2026',
+      title: 'EPICC, vitrine statique',
+      summary:
+        "Site vitrine statique de l’agence EPICC : accueil et fiches projets, lisible même sans JavaScript.",
+      insights: [
+        {
+          heading: 'Contexte',
+          text: "Présenter l’agence et ses réalisations (Amafolia, Viandes des Sommets, Origin, Les Trois Sœurs) sur un site rapide et facile à héberger.",
+        },
+        {
+          heading: 'Réalisation',
+          text: "Build produisant du HTML, du CSS et des images WebP avec un petit script d’animation. Déploiement possible sur hébergement statique, IONOS ou GitHub Pages, avec vérifications automatisées et tests de bout en bout.",
+        },
+      ],
+      stack: ['HTML', 'CSS', 'Playwright', 'Hébergement statique'],
+    },
+    {
+      slug: 'doublem',
+      code: 'PRJ_003',
+      year: '2026',
+      title: 'DoubleM, application à deux',
+      summary:
+        "Application mobile pour partager messages, notes, calendrier, jeux, quiz et restaurants dans un espace à deux.",
+      insights: [
+        {
+          heading: 'Contexte',
+          text: "Un espace privé pour deux personnes : messages, notes, calendrier, courses, jeux et quiz réunis dans une seule application.",
+        },
+        {
+          heading: 'Architecture',
+          text: "Application Expo avec un code découpé en domaine, application, infrastructure et présentation, adossée à une API Hono TypeScript et PostgreSQL. Connexion Google et accès IA via un serveur MCP.",
+        },
+      ],
+      stack: ['Expo', 'React Native', 'Hono', 'PostgreSQL', 'MCP'],
+    },
+    {
+      slug: 'project-orcon',
+      code: 'PRJ_004',
+      year: '2026',
+      title: 'Project Orcon, surveillance d’erreurs navigateur',
+      summary:
+        "Parcours complet de suivi d’erreurs : un SDK navigateur capture les incidents, une API Hono les conserve, un dashboard permet de les examiner.",
+      insights: [
+        {
+          heading: 'Contexte',
+          text: "Comprendre ce qui casse côté navigateur : exceptions, rejets de promesses, erreurs de rendu React, réponses HTTP 500, pannes réseau et refus métier.",
+        },
+        {
+          heading: 'Architecture',
+          text: "Monorepo Nx en DDD et architecture hexagonale : domaine, application et infrastructure SQLite séparés, contrat d’ingestion versionné, SDK distribuable en paquet npm, démo et dashboard React.",
+        },
+      ],
+      stack: ['TypeScript', 'Nx', 'Hono', 'React', 'SQLite', 'DDD'],
     },
     {
       slug: 'really-wurth',

@@ -13,7 +13,7 @@ const somePortfolio: Portfolio = {
     facts: [],
   },
   experiences: [],
-  posts: [],
+  journal: [],
   projects: [],
   skillGroups: [],
   contact: {

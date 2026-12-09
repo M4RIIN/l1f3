@@ -28,13 +28,18 @@ export interface Experience {
   stack: string[];
 }
 
-export interface BlogPost {
+export interface Chapter {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface JournalEntry {
   slug: string;
   date: string;
   topic: string;
   title: string;
   summary: string;
-  insights: Insight[];
+  chapters: Chapter[];
   tags: string[];
   readingMinutes: number;
 }
@@ -74,7 +79,7 @@ export interface ContactDetails {
 export interface Portfolio {
   identity: Identity;
   experiences: Experience[];
-  posts: BlogPost[];
+  journal: JournalEntry[];
   projects: Project[];
   skillGroups: SkillGroup[];
   contact: ContactDetails;

@@ -8,7 +8,7 @@ describe('Pager', () => {
     render(<Pager {...buildPager({ pageIndex: 1, subSlug: undefined }, [], undefined)} />);
 
     expect(screen.getByRole('link', { name: /Page précédente : Présentation/ })).toHaveAttribute('href', '#presentation');
-    expect(screen.getByRole('link', { name: /Page suivante : Blog/ })).toHaveAttribute('href', '#blog');
+    expect(screen.getByRole('link', { name: /Page suivante : Journal de bord/ })).toHaveAttribute('href', '#journal-de-bord');
     expect(screen.getByText('02 / 06')).toBeInTheDocument();
   });
 

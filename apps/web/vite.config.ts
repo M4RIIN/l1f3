@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import { sitemapPlugin } from './sitemapPlugin.ts';
+import { sitemapPlugin } from './sitemapPlugin';
 
 export default defineConfig({
   plugins: [react(), sitemapPlugin(process.env.SITE_URL)],

@@ -128,3 +128,21 @@ describe('App SEO', () => {
     expect(document.head.querySelector('script[type="application/ld+json"]')?.textContent).toContain('BlogPosting');
   });
 });
+
+describe('App projects', () => {
+  beforeEach(() => {
+    window.location.hash = '';
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() });
+  });
+
+  it('shows a scrollable detailed article for a project', () => {
+    render(<App portfolio={portfolio} />);
+
+    act(() => {
+      window.location.hash = 'projets/kube';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(screen.getByRole('region', { name: /Kube/ })).toHaveTextContent('Système multi-plugins');
+  });
+});

@@ -212,138 +212,212 @@ const fictionalPortfolio: Portfolio = {
       slug: 'kube',
       code: 'PRJ_001',
       year: '2026',
-      title: 'Kube, intranet modulaire à plugins',
+      title: "Kube, intranet modulaire à plugins",
       summary:
-        "Intranet d’équipe extensible : discussions, messagerie en temps réel et plugins React installables à chaud, sur une architecture hexagonale et du DDD.",
-      insights: [
+        "Intranet d’équipe extensible : discussions, messagerie en temps réel et plugins React installables à chaud, sur une architecture hexagonale et du Domain-Driven Design.",
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Un intranet interne qui doit grandir par fonctionnalités indépendantes : comptes, discussions d’équipe, suivi des merge requests et pipelines GitLab, messagerie privée.",
+          heading: "Contexte",
+          paragraphs: [
+            "Kube est un intranet interne qui doit grandir par fonctionnalités indépendantes plutôt que par un monolithe de plus. Il réunit les comptes internes, les discussions d’équipe, le suivi des merge requests et des pipelines GitLab, la messagerie privée et de groupe en temps réel, le suivi des temps et la vie d’entreprise (propositions, votes, décisions).",
+            "Le fil conducteur : chaque besoin nouveau doit pouvoir arriver sans toucher au noyau, ni redéployer l’application.",
+          ],
         },
         {
-          heading: 'Système multi-plugins',
-          text: "Un plugin est un bundle ES avec son manifeste, publié sur le registre de packages GitLab. Un administrateur l’enregistre, le hub le télécharge, le sert et le charge à l’exécution : ajout, mise à jour ou retrait sans redéploiement. Kanban, Musique et Periscopik en sont les premiers plugins.",
+          heading: "Système multi-plugins",
+          paragraphs: [
+            "Un plugin est un bundle : un module ES, ses éventuels morceaux de code, ses images et un manifest.json. Il est publié sur le registre de packages GitLab, enregistré par un administrateur depuis la page d’administration, puis téléchargé, servi et chargé dans le navigateur à l’exécution. Ajouter, mettre à jour ou retirer un plugin ne demande aucun redéploiement.",
+            "Chaque membre active ou non les plugins pour lui-même. Les canaux distinguent les plugins officiels, les bêtas (publiées à chaque fusion dans develop) et les plugins tiers, qui exigent une confirmation explicite à l’installation. Un plugin ne peut ni usurper l’identifiant d’un plugin officiel ni écraser un plugin venu d’un autre dépôt.",
+            "Les plugins sont des projets autonomes : Kanban (tableaux d’équipe), Musique (playlist et écoute collective), Periscopik (staffing). Kube Connect, un projet indépendant du hub, porte le contrat, le SDK et l’outil de construction commun.",
+          ],
         },
         {
-          heading: 'Architecture',
-          text: "Backend NestJS en architecture hexagonale et Domain-Driven Design, frontend React, PostgreSQL. Le contrat et le SDK des plugins vivent dans Kube Connect, un projet indépendant du hub.",
+          heading: "Architecture hexagonale et DDD",
+          paragraphs: [
+            "Le backend NestJS est découpé en contextes métier : identité et accès, suivi des temps, plugins, messagerie, équipes, canvas collaboratif, vie d’entreprise, launchpad. Chaque contexte possède ses tables, et les références entre contextes sont des identifiants, sans repository partagé.",
+            "Les dépendances pointent vers le domaine : HTTP, Prisma et npm passent par des adaptateurs, la couche application orchestre des cas d’usage à travers des ports explicites, et le domaine porte les règles. Une vérification automatique analyse les imports et refuse toute dépendance du noyau vers un framework ou entre contextes.",
+          ],
+        },
+        {
+          heading: "Sécurité et exploitation",
+          paragraphs: [
+            "Mots de passe hachés avec Argon2id, sessions dont seule l’empreinte est stockée, jeton CSRF, limitation des tentatives de connexion et vérification de l’origine des mutations. Les jetons GitLab sont chiffrés.",
+            "La pile se lance en une commande avec Docker Compose. Chaque fusion publie les images dans le registre de conteneurs, avec les canaux latest, bêta et version.",
+          ],
         },
       ],
-      stack: ['NestJS', 'React', 'PostgreSQL', 'Architecture hexagonale', 'DDD', 'Plugins'],
+      stack: ["NestJS", "React", "PostgreSQL", "Prisma", "Architecture hexagonale", "DDD", "Plugins", "Docker"],
     },
     {
       slug: 'epicc',
       code: 'PRJ_002',
       year: '2026',
-      title: 'EPICC, vitrine statique',
+      title: "EPICC, vitrine statique",
       summary:
-        "Site vitrine statique de l’agence EPICC : accueil et fiches projets, lisible même sans JavaScript.",
-      insights: [
+        "Site vitrine statique de l’agence EPICC : accueil et fiches projets, lisible même sans JavaScript, optimisé pour le référencement.",
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Présenter l’agence et ses réalisations (Amafolia, Viandes des Sommets, Origin, Les Trois Sœurs) sur un site rapide et facile à héberger.",
+          heading: "Contexte",
+          paragraphs: [
+            "EPICC (epiccommunication.fr) présente son offre et ses réalisations : Amafolia, Viandes des Sommets, Origin et Les Trois Sœurs. Le besoin : un site rapide, durable, simple à héberger et à faire évoluer.",
+          ],
         },
         {
-          heading: 'Réalisation',
-          text: "Build produisant du HTML, du CSS et des images WebP avec un petit script d’animation. Déploiement possible sur hébergement statique, IONOS ou GitHub Pages, avec vérifications automatisées et tests de bout en bout.",
+          heading: "Réalisation",
+          paragraphs: [
+            "Le build produit du HTML, du CSS, des images WebP et un petit script pour l’animation du manifeste et la préparation du message de contact. Les pages se lisent et se parcourent aussi sans JavaScript.",
+            "Le contenu (projets, offres, mentions légales, réseaux sociaux) vit dans des fichiers dédiés, séparés des composants de la vitrine : modifier un texte ne touche pas au code d’affichage. Le formulaire de contact passe par Web3Forms et les publications Instagram par un widget.",
+          ],
+        },
+        {
+          heading: "SEO et publication",
+          paragraphs: [
+            "URL canoniques, partage social et données structurées sont dérivés de l’adresse publique fournie au build. Des tests de bout en bout vérifient notamment le SEO de l’accueil, la navigation mobile et les fiches projets.",
+            "Le dossier produit suffit pour un hébergement statique. Le déploiement est prévu sur IONOS, avec redirection HTTPS et cache des fichiers, ou sur GitHub Pages via GitHub Actions, avec vérifications automatiques avant publication.",
+          ],
         },
       ],
-      stack: ['HTML', 'CSS', 'Playwright', 'Hébergement statique'],
+      stack: ["HTML", "CSS", "WebP", "Playwright", "GitHub Actions", "SEO"],
     },
     {
       slug: 'doublem',
       code: 'PRJ_003',
       year: '2026',
-      title: 'DoubleM, application à deux',
+      title: "DoubleM, application à deux",
       summary:
-        "Application mobile pour partager messages, notes, calendrier, jeux, quiz et restaurants dans un espace à deux.",
-      insights: [
+        "Application mobile pour partager messages, notes, calendrier, jeux, quiz et restaurants dans un espace à deux, avec une API Hono et un accès IA par MCP.",
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Un espace privé pour deux personnes : messages, notes, calendrier, courses, jeux et quiz réunis dans une seule application.",
+          heading: "Contexte",
+          paragraphs: [
+            "DoubleM est un espace privé pour deux personnes : messages, notes, courses, calendrier, jeux, quiz, restaurants et films au même endroit. L’accueil est un tableau de bord compact : prochain rendez-vous, compteurs, actions rapides et reprise de la dernière note ou de la partie en cours. Les photos de profil restent uniquement sur chaque appareil.",
+          ],
         },
         {
-          heading: 'Architecture',
-          text: "Application Expo avec un code découpé en domaine, application, infrastructure et présentation, adossée à une API Hono TypeScript et PostgreSQL. Connexion Google et accès IA via un serveur MCP.",
+          heading: "Application mobile",
+          paragraphs: [
+            "Application Expo (React Native) avec Expo Router. Le code est séparé en domaine, application, infrastructure et présentation. Quatre thèmes fixes, notifications push, widgets iOS, agenda avec packs de dates (fêtes, jours fériés) et filtres, carte des restaurants.",
+          ],
+        },
+        {
+          heading: "API et DDD",
+          paragraphs: [
+            "L’API Hono en TypeScript suit la même séparation : domaine, cas d’usage et ports, adaptateurs HTTP, PostgreSQL transactionnel et notifications via un outbox relationnel. Les mutations utilisent une révision d’espace pour refuser les écrasements concurrents.",
+            "Les modifications venues de l’IA passent par un agrégat de domaine qui porte les règles des notes, dossiers, quiz, événements, restaurants et films ; les cas d’usage ne modifient jamais les données directement.",
+          ],
+        },
+        {
+          heading: "Connexion Google et MCP",
+          paragraphs: [
+            "Connexion Google et association des comptes existants. Un serveur MCP expose à des assistants IA, en lecture comme en écriture, des outils de dossiers, de recherche globale et d’aperçu de l’espace.",
+          ],
         },
       ],
-      stack: ['Expo', 'React Native', 'Hono', 'PostgreSQL', 'MCP'],
+      stack: ["Expo", "React Native", "Hono", "PostgreSQL", "DDD", "MCP"],
     },
     {
       slug: 'project-orcon',
       code: 'PRJ_004',
       year: '2026',
-      title: 'Project Orcon, surveillance d’erreurs navigateur',
+      title: "Project Orcon, surveillance d’erreurs navigateur",
       summary:
         "Parcours complet de suivi d’erreurs : un SDK navigateur capture les incidents, une API Hono les conserve, un dashboard permet de les examiner.",
-      insights: [
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Comprendre ce qui casse côté navigateur : exceptions, rejets de promesses, erreurs de rendu React, réponses HTTP 500, pannes réseau et refus métier.",
+          heading: "Contexte",
+          paragraphs: [
+            "Comprendre ce qui casse côté navigateur, de bout en bout : une démo React déclenche de vrais incidents, le SDK les capture et les envoie, l’API les ingère, SQLite les conserve et le dashboard permet de les examiner. Six scénarios : exception dans un timer, rejet de promesse non géré, erreur de rendu React, vrai HTTP 500, panne réseau et refus métier explicite.",
+          ],
         },
         {
-          heading: 'Architecture',
-          text: "Monorepo Nx en DDD et architecture hexagonale : domaine, application et infrastructure SQLite séparés, contrat d’ingestion versionné, SDK distribuable en paquet npm, démo et dashboard React.",
+          heading: "SDK navigateur",
+          paragraphs: [
+            "Paquet npm autonome en ESM avec déclarations TypeScript : capture des erreurs, transport HTTP, filtre beforeSend pour exclure un événement, et Error Boundary React fournie dans un export séparé.",
+          ],
+        },
+        {
+          heading: "Contrat d’ingestion",
+          paragraphs: [
+            "Un contrat versionné, partagé par le SDK et l’API, décrit chaque événement : empreinte, gravité, pile, page, session, requête HTTP, traces de navigation. Il est validé par des schémas. Une clé publique d’ingestion n’autorise jamais la lecture du dashboard, qui passe par un proxy serveur portant une clé de lecture.",
+          ],
+        },
+        {
+          heading: "Architecture",
+          paragraphs: [
+            "Monorepo Nx en DDD et architecture hexagonale. Trois contextes : capture, ingestion, investigation. Le domaine (événements, incidents, empreinte) ne dépend ni de Hono, ni de React, ni de SQLite ; les cas d’usage reçoivent dépôt, horloge et générateur d’identifiants par injection. Les règles de dépendance sont vérifiées par Nx et ESLint.",
+          ],
         },
       ],
-      stack: ['TypeScript', 'Nx', 'Hono', 'React', 'SQLite', 'DDD'],
+      stack: ["TypeScript", "Nx", "Hono", "React", "SQLite", "DDD"],
     },
     {
       slug: 'really-wurth',
-      code: 'PRJ_002',
+      code: 'PRJ_005',
       year: '2020',
-      title: 'Really Würth',
+      title: "Really Würth",
       summary:
         "Plateforme web pour Würth France : les prescripteurs attribuent des badges OpenBadge aux élèves pour reconnaître leurs compétences comportementales.",
-      insights: [
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Valoriser les compétences comportementales des élèves par des badges numériques vérifiables.",
+          heading: "Contexte",
+          paragraphs: [
+            "Würth France souhaitait valoriser les compétences comportementales des élèves, que les diplômes ne reflètent pas. Réponse : des badges numériques vérifiables au standard OpenBadge.",
+          ],
         },
         {
-          heading: 'Réalisation',
-          text: "Plateforme web de remise de badges OpenBadge, conçue en équipe depuis janvier 2020.",
+          heading: "Réalisation",
+          paragraphs: [
+            "Plateforme web où les prescripteurs attribuent des badges aux élèves. Projet mené en équipe depuis janvier 2020, pendant ma formation à l’IN’TECH Sud.",
+          ],
         },
       ],
-      stack: ['OpenBadge', 'Web'],
+      stack: ["OpenBadge", "Web"],
     },
     {
       slug: 'check-eat',
-      code: 'PRJ_003',
+      code: 'PRJ_006',
       year: '2020',
-      title: 'Check Eat',
+      title: "Check Eat",
       summary:
         "Outils numériques de formation et de conformité sanitaire pour RestoProConsult, organisme de formation et de conseil culinaire.",
-      insights: [
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Former des professionnels de la restauration et suivre la conformité aux règles d’hygiène alimentaire.",
+          heading: "Contexte",
+          paragraphs: [
+            "RestoProConsult forme et conseille des professionnels de la restauration. Le projet : numériser la formation et le suivi de la conformité aux règles d’hygiène alimentaire.",
+          ],
         },
         {
-          heading: 'Réalisation',
-          text: "Outils numériques de formation et de conformité, conçus en équipe de février à juillet 2020.",
+          heading: "Réalisation",
+          paragraphs: [
+            "Outils numériques de formation et de conformité, conçus en équipe de février à juillet 2020.",
+          ],
         },
       ],
-      stack: ['Web', 'Formation'],
+      stack: ["Web", "Formation"],
     },
     {
       slug: 'upsa-calendar',
-      code: 'PRJ_004',
+      code: 'PRJ_007',
       year: '2019',
-      title: 'UPSA Calendar',
+      title: "UPSA Calendar",
       summary:
         "Application C# pour le groupe UPSA qui planifie automatiquement les réunions à partir des calendriers des participants.",
-      insights: [
+      chapters: [
         {
-          heading: 'Contexte',
-          text: "Trouver un créneau commun à plusieurs participants sans échanges de mails.",
+          heading: "Contexte",
+          paragraphs: [
+            "Trouver un créneau commun à plusieurs participants demande des échanges interminables. Le groupe UPSA voulait l’automatiser.",
+          ],
         },
         {
-          heading: 'Réalisation',
-          text: "Application C# qui propose des créneaux d’après les calendriers récupérés via le portail Microsoft Azure, développée en équipe de février à juillet 2019.",
+          heading: "Réalisation",
+          paragraphs: [
+            "Application C# qui propose des créneaux d’après les calendriers des membres, récupérés via le portail Microsoft Azure. Développée en équipe de février à juillet 2019.",
+          ],
         },
       ],
-      stack: ['C#', 'Microsoft Azure'],
+      stack: ["C#", "Microsoft Azure"],
     },
   ],
   skillGroups: [

@@ -449,6 +449,16 @@ const fictionalPortfolio: Portfolio = {
       ],
     },
     {
+      slug: 'front-et-back',
+      label: 'Front et back',
+      relatedTo: ['front', 'back'],
+      skills: [
+        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016, du navigateur au serveur.' },
+        { name: 'JavaScript', level: 5, note: 'Le même langage des deux côtés de l’API.', relatedTo: ['React'] },
+        { name: 'Node.js', level: 4, note: 'Le serveur en TypeScript, avec les mêmes types que le client.', relatedTo: ['JavaScript'] },
+      ],
+    },
+    {
       slug: 'back',
       label: 'Back',
       skills: [
@@ -456,15 +466,6 @@ const fictionalPortfolio: Portfolio = {
         { name: 'Java', level: 3, note: 'Des services robustes, typés et testables.', relatedTo: ['API REST'] },
         { name: 'C#', level: 3, note: 'Appris à l’IN’TECH Sud, sur des projets clients.', relatedTo: ['API REST'] },
         { name: 'API REST', level: 4, note: 'Des contrats clairs entre le front et le back.' },
-      ],
-    },
-    {
-      slug: 'front-et-back',
-      label: 'Front et back',
-      skills: [
-        { name: 'TypeScript', level: 5, note: 'Ma langue de travail depuis 2016, du navigateur au serveur.' },
-        { name: 'JavaScript', level: 5, note: 'Le même langage des deux côtés de l’API.', relatedTo: ['React'] },
-        { name: 'Node.js', level: 4, note: 'Le serveur en TypeScript, avec les mêmes types que le client.', relatedTo: ['JavaScript'] },
       ],
     },
     {

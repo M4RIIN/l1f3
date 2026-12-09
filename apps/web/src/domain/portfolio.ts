@@ -67,6 +67,7 @@ export interface Skill {
 export interface SkillGroup {
   slug: string;
   label: string;
+  relatedTo?: string[];
   skills: Skill[];
 }
 

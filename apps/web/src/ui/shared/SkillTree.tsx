@@ -2,7 +2,17 @@ import { CSSProperties, useState } from 'react';
 import { Skill, SkillGroup } from '../../domain/portfolio';
 import { branchHash } from '../navigation';
 import { SkillMeter } from './SkillMeter';
-import { LEAF_STRETCH, Point, SkillLink, TREE_HEIGHT, TREE_RING_RADII, TREE_WIDTH, asPercent, layoutSkillTree, relatedSkillLinks } from './skillTreeLayout';
+import {
+  Point,
+  ROW_GUIDE_HEIGHTS,
+  SkillLink,
+  TREE_HEIGHT,
+  TREE_WIDTH,
+  asPercent,
+  layoutSkillTree,
+  relatedFamilyLinks,
+  relatedSkillLinks,
+} from './skillTreeLayout';
 
 interface SkillTreeProps {
   groups: SkillGroup[];
@@ -23,6 +33,7 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
   const activeGroup = positioned.find(({ slug }) => slug === activeSlug) ?? positioned[0];
   const [selectedName, setSelectedName] = useState(activeGroup.skills[0].skill.name);
   const links = relatedSkillLinks(positioned);
+  const familyLinks = relatedFamilyLinks(positioned);
   const selected = positioned.flatMap(({ skills }) => skills).find(({ skill }) => skill.name === selectedName)!.skill;
 
   return (
@@ -31,8 +42,11 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
       <div className="skill-tree">
         <div className="skill-tree__canvas" role="group" aria-label="Arbre de compétences">
           <svg className="skill-tree__lines" viewBox={`0 0 ${TREE_WIDTH} ${TREE_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            {TREE_RING_RADII.map((radius) => (
-              <ellipse key={radius} className="skill-tree__ring" cx={root.x} cy={root.y} rx={radius * LEAF_STRETCH} ry={radius} />
+            {ROW_GUIDE_HEIGHTS.map((height) => (
+              <line key={height} className="skill-tree__row-guide" x1={0} y1={height} x2={TREE_WIDTH} y2={height} />
+            ))}
+            {familyLinks.map(({ key, fromPoint, toPoint }) => (
+              <line key={key} className="skill-tree__relation" x1={fromPoint.x} y1={fromPoint.y} x2={toPoint.x} y2={toPoint.y} data-highlighted="false" />
             ))}
             {links.map((link) => (
               <RelationLine
@@ -44,8 +58,8 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
             {positioned.map((group) => (
               <g key={group.slug}>
                 <Branch from={root} to={group} active={group === activeGroup} />
-                {group.skills.map(({ skill, x, y }) => (
-                  <Branch key={skill.name} from={group} to={{ x, y }} active={group === activeGroup} />
+                {group.skills.map(({ skill, x, y }, index) => (
+                  <Branch key={skill.name} from={index === 0 ? group : group.skills[index - 1]} to={{ x, y }} active={group === activeGroup} />
                 ))}
               </g>
             ))}
@@ -62,10 +76,10 @@ export function SkillTree({ groups, activeSlug, sectionId }: SkillTreeProps) {
                 aria-label={`Famille ${group.label}`}
                 aria-current={group === activeGroup ? 'true' : undefined}
               >
-                <span className="skill-tree__hub-initial" aria-hidden="true">
-                  {group.label[0]}
+                <span className="skill-tree__hub-dot" aria-hidden="true" />
+                <span className="skill-tree__hub-label" aria-hidden="true">
+                  {group.label}
                 </span>
-                <span className="skill-tree__hub-label">{group.label}</span>
               </a>
               {group.skills.map(({ skill, x, y }) => (
                 <SkillNode

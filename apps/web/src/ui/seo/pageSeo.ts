@@ -11,7 +11,7 @@ export interface PageSeo {
 }
 
 const SITE_NAME = 'L1F3';
-const BASE_KEYWORDS = ['architecte logiciel', 'développeur', 'développeur frontend', 'développeur backend', 'full-stack'];
+const BASE_KEYWORDS = ['architecte logiciel', 'développeur', 'développeur frontend', 'développeur backend', 'full-stack', 'architecture hexagonale', 'DDD', 'Toulouse'];
 const MAX_DESCRIPTION_LENGTH = 158;
 
 function truncate(text: string): string {
@@ -90,13 +90,13 @@ function seoOfEntry(entry: JournalEntry, origin: string, pageLabel: string): Pag
 
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   'a-propos':
-    'Parcours de Marin, architecte logiciel et développeur frontend et backend : missions, contexte, résultats et stack technique.',
+    'Parcours de Nicolas Marin, architecte logiciel et développeur frontend et backend : missions, contexte, résultats et stack technique.',
   'journal-de-bord':
     "Journal de bord d'un architecte logiciel et développeur : conception, architecture, tests, frontend et backend, notés à chaud.",
-  projets: 'Projets d’architecture logicielle et de développement frontend et backend menés par Marin.',
+  projets: 'Projets d’architecture logicielle et de développement frontend et backend menés par Nicolas Marin : Kube, Really Würth, Check Eat, UPSA Calendar.',
   competences:
     'Compétences en architecture logicielle, développement frontend (React, TypeScript), backend (NestJS, PostgreSQL) et pratiques d’ingénierie.',
-  contact: 'Contacter Marin, architecte logiciel : audit d’architecture, refonte, formation et mentorat.',
+  contact: 'Contacter Nicolas Marin, architecte logiciel : architecture hexagonale, DDD, développement frontend et backend à Toulouse.',
 };
 
 export function buildPageSeo(portfolio: Portfolio, target: string, activeSlug: string | undefined, origin: string): PageSeo {
